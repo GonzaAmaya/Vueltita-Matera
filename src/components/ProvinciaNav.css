@@ -1,0 +1,207 @@
+/* Navbar de la provincia: reemplaza al navbar general en /provincia/:slug.
+   Mismo comportamiento que Navbar.css (76px arriba, 60px al scrollear), pero
+   con el color "cielo" de cada provincia. --prov-tapado (en .prov) usa esos 60px. */
+.prov-nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  height: var(--vm-nav-alto);
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 0 clamp(1rem, 4vw, 2rem);
+  color: #fff;
+  background-color: color-mix(in oklab, var(--prov-cielo) 25%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition: height 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.prov-nav--scrolled {
+  height: 60px;
+  background-color: color-mix(in oklab, var(--prov-cielo) 85%, transparent);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  backdrop-filter: saturate(1.4) blur(14px);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+.prov-nav-logo {
+  flex-shrink: 0;
+  display: flex;
+}
+
+.prov-nav-logo img {
+  width: 150px;
+  height: 60px;
+  object-fit: contain;
+  transition: width 0.3s ease, height 0.3s ease;
+}
+
+.prov-nav--scrolled .prov-nav-logo img {
+  width: 115px;
+  height: 46px;
+}
+
+/* El nombre aparece recién cuando el hero (que ya lo muestra en grande) queda atrás */
+.prov .prov-nav-nombre {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-left: 1.25rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.3);
+  font-family: var(--prov-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #fff;
+  text-decoration: none;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s;
+}
+
+.prov-nav--scrolled .prov-nav-nombre {
+  opacity: 1;
+  visibility: visible;
+}
+
+.prov-nav-lista {
+  list-style: none;
+  margin: 0 0 0 auto;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.prov .prov-nav-link {
+  display: block;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  font-family: var(--prov-display);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.prov .prov-nav-link[aria-current="location"] {
+  color: #fff;
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+/* "Armá tu viaje": el acento de la provincia contrasta con blanco */
+.prov .prov-nav-link--cta,
+.prov .prov-nav-link--cta[aria-current="location"] {
+  margin-left: 0.35rem;
+  font-weight: 700;
+  color: #fff;
+  background-color: var(--prov-roca);
+}
+
+.prov .prov-nav-link--volver {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.prov .prov-nav a:focus-visible,
+.prov-nav-hamburguesa:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .prov .prov-nav-link:hover {
+    color: #fff;
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .prov .prov-nav-link--cta:hover {
+    background-color: color-mix(in oklab, var(--prov-roca) 85%, #fff);
+  }
+}
+
+.prov-nav-hamburguesa {
+  display: none;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+
+/* Con 8 links el menú horizontal no entra antes: pasa a hamburguesa */
+@media (max-width: 1100px) {
+  .prov-nav-hamburguesa {
+    display: block;
+  }
+
+  .prov-nav-lista {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    margin: 0;
+    padding: 0.5rem 0 1rem;
+    background: color-mix(in oklab, var(--prov-cielo) 96%, #000);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+  }
+
+  .prov-nav-lista.abierto {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+
+  .prov .prov-nav-link {
+    padding: 0.85rem clamp(1rem, 4vw, 2rem);
+    border-radius: 0;
+    font-size: 1.1rem;
+  }
+
+  .prov .prov-nav-link--cta,
+  .prov .prov-nav-link--cta[aria-current="location"] {
+    margin: 0.5rem clamp(1rem, 4vw, 2rem) 0;
+    border-radius: 999px;
+    text-align: center;
+  }
+}
+
+/* En el celular, el nombre solo entra si se achica */
+@media (max-width: 480px) {
+  .prov .prov-nav-nombre {
+    padding-left: 0.9rem;
+    font-size: 1rem;
+  }
+
+  .prov-nav {
+    gap: 0.9rem;
+  }
+
+  /* La caja del logo es más ancha que el dibujo: se ajusta para que entre el
+     nombre completo ("Santiago del Estero", "Ciudad de Buenos Aires") */
+  .prov-nav--scrolled .prov-nav-logo img {
+    width: 60px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prov-nav,
+  .prov-nav-logo img,
+  .prov .prov-nav-nombre,
+  .prov-nav-lista {
+    transition: none;
+  }
+}

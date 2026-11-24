@@ -6,12 +6,14 @@ import Asistente from "../components/Asistente.jsx";
 import Footer from "../components/Footer.jsx";
 import { provincias } from "../data/provincias.js";
 import { PROVINCIAS_MAPA } from "../data/mapaPaths.js";
+import { useLinksCentrados } from "../hooks/useLinksCentrados.js";
 import "./Provincia.css";
 
 function Provincia() {
   const { slug } = useParams();
   const provincia = provincias[slug];
   const enMapa = PROVINCIAS_MAPA.find((p) => p.slug === slug);
+  useLinksCentrados();
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -24,7 +26,7 @@ function Provincia() {
   if (provincia) {
     return (
       <>
-        <Navbar />
+        {/* La provincia trae su propio navbar (ProvinciaNav, dentro de ProvinciaLanding) */}
         <ProvinciaLanding
           provincia={provincia}
           asistente={<Asistente provincia={provincia.nombre} />}

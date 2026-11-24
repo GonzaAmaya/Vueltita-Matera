@@ -8,6 +8,7 @@ import Asistente from "../components/Asistente.jsx";
 import Footer from "../components/Footer.jsx";
 import { useReveal } from "../hooks/useReveal.js";
 import { irASeccion } from "../utils/irASeccion.js";
+import { useLinksCentrados } from "../hooks/useLinksCentrados.js";
 import "./Home.css";
 
 function Home() {
@@ -23,21 +24,7 @@ function Home() {
     irASeccion(hash.slice(1), { suave: false });
   }, [hash]);
 
-  // Todos los links internos (#mapa, #historia, …) centran la sección.
-  useEffect(() => {
-    const alHacerClick = (e) => {
-      const link = e.target.closest('a[href^="#"]');
-      if (!link || e.defaultPrevented) return;
-      const id = link.getAttribute("href").slice(1);
-      if (irASeccion(id)) {
-        e.preventDefault();
-        // Actualiza la URL sin que el navegador haga su propio salto
-        window.history.replaceState(window.history.state, "", `#${id}`);
-      }
-    };
-    document.addEventListener("click", alHacerClick);
-    return () => document.removeEventListener("click", alHacerClick);
-  }, []);
+  useLinksCentrados();
 
   return (
     <>

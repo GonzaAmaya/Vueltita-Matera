@@ -39,6 +39,8 @@
   --prov-suave: color-mix(in oklab, var(--prov-tinta) 90%, #fff);
   --prov-linea: color-mix(in oklab, var(--prov-tinta) 18%, transparent);
   --prov-radio: 0.875rem;
+  /* Lo que tapa el navbar de la provincia una vez scrolleado (ProvinciaNav.css) */
+  --prov-tapado: 60px;
 
   font-family: var(--prov-texto);
   font-size: 1.125rem;
@@ -91,7 +93,7 @@
 
 .prov-seccion {
   padding-block: clamp(3.5rem, 8vw, 6.5rem);
-  scroll-margin-top: 9vh; /* para que el navbar fijo no tape el título */
+  scroll-margin-top: var(--prov-tapado); /* el navbar fijo no tapa el título */
 }
 
 .prov-cabecera {
@@ -400,7 +402,7 @@
 
   .prov-historia-intro {
     position: sticky;
-    top: 14vh;
+    top: calc(var(--prov-tapado) + 2rem);
   }
 }
 
@@ -634,7 +636,7 @@
 
   .prov-asistente-grilla > div:first-child {
     position: sticky;
-    top: 14vh;
+    top: calc(var(--prov-tapado) + 2rem);
   }
 }
 

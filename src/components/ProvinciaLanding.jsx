@@ -1,4 +1,5 @@
 // src/components/ProvinciaLanding.jsx
+import ProvinciaNav from "./ProvinciaNav.jsx";
 import "./ProvinciaLanding.css";
 
 const MESES = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
@@ -22,8 +23,21 @@ function ProvinciaLanding({ provincia, asistente }) {
     provincia;
   const silueta = SILUETAS.includes(estilo?.silueta) ? estilo.silueta : "cordillera";
 
+  // Links del navbar de la provincia, en el orden de la página
+  const secciones = [
+    { id: "historia", texto: "Historia" },
+    { id: "lugares", texto: "Qué hacer" },
+    { id: "sabores", texto: "Sabores" },
+    { id: "cuando", texto: "Cuándo ir" },
+    ...(eventos?.length > 0 ? [{ id: "eventos", texto: "Fiestas" }] : []),
+    { id: "mapa", texto: "Cómo moverse" },
+    { id: "asistente", texto: "Armá tu viaje" },
+  ];
+
   return (
     <main className="prov" style={variablesDeEstilo(estilo)}>
+      <ProvinciaNav nombre={nombre} secciones={secciones} />
+
       {/* HERO */}
       <header
         id="inicio"
