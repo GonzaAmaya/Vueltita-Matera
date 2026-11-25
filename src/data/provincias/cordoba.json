@@ -69,35 +69,35 @@
       "nombre": "Manzana Jesuítica",
       "zona": "Centro de Córdoba",
       "descripcion": "La Compañía de Jesús, el Colegio Monserrat y la universidad, en una sola manzana.",
-      "imagen": "/provincias/cordoba/manzana-jesuitica.webp",
+      "imagen": "/provincias/cordoba/manzana-Jesuitica.webp",
       "color": "#8c3b4a"
     },
     {
       "nombre": "Valle de Punilla",
       "zona": "Al oeste de la capital",
       "descripcion": "Villa Carlos Paz, Cosquín, La Cumbre y Capilla del Monte con el cerro Uritorco.",
-      "imagen": "/provincias/cordoba/valle-de-punilla.webp",
+      "imagen": "/provincias/cordoba/valle-punilla.webp",
       "color": "#4f7a4a"
     },
     {
       "nombre": "Traslasierra",
       "zona": "Detrás de las Altas Cumbres",
       "descripcion": "Mina Clavero, Nono y ríos de piedra para pasar el día.",
-      "imagen": "/provincias/cordoba/traslasierra.webp",
+      "imagen": "/provincias/cordoba/valle-de-traslasierra.webp",
       "color": "#23305e"
     },
     {
       "nombre": "Valle de Calamuchita",
       "zona": "Sur de la capital",
       "descripcion": "Villa General Belgrano, lagos y cervecerías artesanales.",
-      "imagen": "/provincias/cordoba/valle-de-calamuchita.webp",
+      "imagen": "/provincias/cordoba/valle-calamuchita.webp",
       "color": "#c98a4b"
     },
     {
       "nombre": "Estancias jesuíticas",
       "zona": "Jesús María, Alta Gracia y otras",
       "descripcion": "Antiguas estancias que sostenían a los jesuitas, hoy museos.",
-      "imagen": "/provincias/cordoba/estancias-jesuiticas.webp",
+      "imagen": "/provincias/cordoba/estancia-jesuitica.webp",
       "color": "#a8442a"
     }
   ],
