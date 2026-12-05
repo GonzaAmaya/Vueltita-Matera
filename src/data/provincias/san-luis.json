@@ -94,10 +94,10 @@
       "color": "#c98a4b"
     },
     {
-      "nombre": "Gruta de Intihuasi",
-      "zona": "Cerca de La Carolina",
-      "descripcion": "Una cueva con rastros de antiguos habitantes.",
-      "imagen": "/provincias/san-luis/gruta-de-intihuasi.webp",
+      "nombre": "El Trapiche",
+      "zona": "A unos 40 km de la capital",
+      "descripcion": "Villa serrana sobre el río Trapiche, con arroyos, arboledas y el viejo puente de La Salada.",
+      "imagen": "/provincias/san-luis/el-trapiche.webp",
       "color": "#8c3b4a"
     }
   ],

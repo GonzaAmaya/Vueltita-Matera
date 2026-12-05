@@ -94,11 +94,11 @@
       "color": "#a8442a"
     },
     {
-      "nombre": "Esperanza",
-      "zona": "Centro de la provincia",
-      "descripcion": "La primera colonia agrícola, con su museo de la colonización.",
-      "imagen": "/provincias/santa-fe/esperanza.webp",
-      "color": "#c98a4b"
+      "nombre": "Humedal Jaaukanigás",
+      "zona": "Norte, cerca de Reconquista",
+      "descripcion": "Sitio Ramsar del valle del Paraná: riachos, islas y monos carayá para ver en lancha.",
+      "imagen": "/provincias/santa-fe/humedal-jaaukanigas.webp",
+      "color": "#3f6b3a"
     }
   ],
   "sabores": {

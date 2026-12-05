@@ -94,10 +94,10 @@
       "color": "#5b8db8"
     },
     {
-      "nombre": "Tolhuin",
-      "zona": "Centro de la isla",
-      "descripcion": "Pueblo a orillas del Fagnano, con su famosa panadería.",
-      "imagen": "/provincias/tierra-del-fuego/tolhuin.webp",
+      "nombre": "Estancia Harberton",
+      "zona": "Costa del Beagle, al este de Ushuaia",
+      "descripcion": "La primera estancia de la isla (1886), con el museo de mamíferos marinos Acatushún.",
+      "imagen": "/provincias/tierra-del-fuego/estancia-harberton.webp",
       "color": "#c98a4b"
     }
   ],
