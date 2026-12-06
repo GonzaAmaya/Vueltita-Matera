@@ -23,14 +23,17 @@
 }
 
 .logo {
-  width: 150px;
-  height: 60px;
+  /* Logo recortado al dibujo (proporción ~0,95): la caja mide lo mismo que se ve */
+  width: 55px;
+  height: 58px;
   object-fit: contain;
+  /* Versión clara del logo: la sombra la despega de las fotos claras del hero */
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.45));
   transition: width 0.3s ease, height 0.3s ease;
 }
 
 .nav.scrolled .logo {
-  width: 115px;
+  width: 44px;
   height: 46px;
 }
 

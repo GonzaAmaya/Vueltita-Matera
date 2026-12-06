@@ -55,7 +55,7 @@ function ProvinciaNav({ nombre, secciones }) {
       aria-label={`Secciones de ${nombre}`}
     >
       <Link to="/" className="prov-nav-logo" onClick={cerrar} aria-label="Vueltita Matera, inicio">
-        <img src="/logo_nav.webp" alt="Vueltita Matera" />
+        <img src="/logo_nav_claro.webp" alt="Vueltita Matera" />
       </Link>
 
       <a href="#inicio" className="prov-nav-nombre" onClick={cerrar}>

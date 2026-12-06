@@ -31,14 +31,17 @@
 }
 
 .prov-nav-logo img {
-  width: 150px;
-  height: 60px;
+  /* Logo recortado al dibujo (proporción ~0,95): la caja mide lo mismo que se ve */
+  width: 55px;
+  height: 58px;
   object-fit: contain;
+  /* Versión clara del logo: la sombra la despega de las fotos claras del hero */
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.45));
   transition: width 0.3s ease, height 0.3s ease;
 }
 
 .prov-nav--scrolled .prov-nav-logo img {
-  width: 115px;
+  width: 44px;
   height: 46px;
 }
 
@@ -188,12 +191,6 @@
 
   .prov-nav {
     gap: 0.9rem;
-  }
-
-  /* La caja del logo es más ancha que el dibujo: se ajusta para que entre el
-     nombre completo ("Santiago del Estero", "Ciudad de Buenos Aires") */
-  .prov-nav--scrolled .prov-nav-logo img {
-    width: 60px;
   }
 }
 

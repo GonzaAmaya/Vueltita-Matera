@@ -126,6 +126,7 @@
 
 .asis-chip {
   padding: 0.55rem 0.95rem;
+  text-align: left;
   font-family: var(--vm-display);
   font-size: 0.9rem;
   color: var(--vm-tierra);

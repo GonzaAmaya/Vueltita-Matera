@@ -26,7 +26,7 @@ function Navbar() {
   return (
     <nav className={`nav ${scrolled || menuAbierto ? "scrolled" : ""}`} aria-label="Principal">
       <Link to="/" onClick={cerrar} aria-label="Vueltita Matera, inicio">
-        <img src="/logo_nav.webp" alt="Vueltita Matera" className="logo" />
+        <img src="/logo_nav_claro.webp" alt="Vueltita Matera" className="logo" />
       </Link>
 
       <button
