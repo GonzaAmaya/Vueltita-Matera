@@ -127,11 +127,13 @@
   color: #fff;
   background-color: var(--prov-cielo);
   background-image:
+    /* Velo parejo para que el texto se lea sobre cualquier foto (cielo, nieve, salares) */
     linear-gradient(
       180deg,
-      rgba(14, 18, 40, 0.55) 0%,
-      rgba(14, 18, 40, 0.15) 40%,
-      rgba(14, 18, 40, 0.78) 100%
+      rgba(14, 18, 40, 0.6) 0%,
+      rgba(14, 18, 40, 0.5) 35%,
+      rgba(14, 18, 40, 0.62) 65%,
+      rgba(14, 18, 40, 0.85) 100%
     ),
     var(--hero-img, none),
     /* Respaldo con los colores de la provincia mientras no haya foto */
@@ -144,6 +146,7 @@
 .prov-hero-contenido {
   position: relative;
   z-index: 1;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
 }
 
 .prov-hero-titulo {
@@ -424,7 +427,12 @@
   color: #fff;
   background-color: var(--fallback, var(--prov-cielo));
   background-image:
-    linear-gradient(to top, rgba(14, 16, 32, 0.88) 0%, rgba(14, 16, 32, 0.12) 65%),
+    linear-gradient(
+      to top,
+      rgba(14, 16, 32, 0.9) 0%,
+      rgba(14, 16, 32, 0.6) 45%,
+      rgba(14, 16, 32, 0.3) 100%
+    ),
     var(--img, none);
   background-size: cover;
   background-position: center;
@@ -432,6 +440,10 @@
 
 .prov-lugar h3 {
   font-size: 1.6rem;
+}
+
+.prov-lugar-texto {
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
 }
 
 .prov-lugar p {
