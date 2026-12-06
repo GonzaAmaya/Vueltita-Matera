@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import Mateito from "./Mateito.jsx";
 import "./Asistente.css";
 
 const SUGERENCIAS_GENERALES = [
@@ -90,39 +91,58 @@ function Asistente({ provincia }) {
   const ultimo = mensajes[mensajes.length - 1];
   const esperandoPrimerToken = cargando && ultimo?.role === "assistant" && !ultimo.content;
 
+  // La presentación es solo visual: no se manda al servidor para respetar el
+  // contrato de /api/chat (la conversación tiene que empezar con "user").
+  const presentacion = provincia
+    ? `¡Buenas! Soy Mateito, tu compañero de ruta. Ya que andás pispeando ${provincia}, cebame una pregunta: te cuento qué ver, cuándo conviene ir, qué comer y cómo moverte.`
+    : "¡Buenas! Soy Mateito, tu compañero de ruta en Vueltita Matera. Contame cuántos días tenés y qué te gusta, y te armo la vuelta por la Argentina: destinos, épocas, comidas y cómo moverte.";
+
   return (
     <div className="asis">
+      <header className="asis-cabecera">
+        <div className="asis-avatar-grande">
+          <Mateito tamano={64} />
+        </div>
+        <div>
+          <p className="asis-nombre">Mateito</p>
+          <p className="asis-estado">
+            <span className="asis-punto-vivo" aria-hidden="true" />
+            {cargando ? "Cebando la respuesta…" : "Tu compañero de ruta"}
+          </p>
+        </div>
+      </header>
+
       <div className="asis-lista" ref={listaRef} aria-live="polite">
-        {mensajes.length === 0 ? (
-          <div className="asis-vacio">
-            <p>
-              ¡Hola! Soy el asistente de Vueltita Matera.{" "}
-              {provincia
-                ? `Preguntame lo que quieras sobre ${provincia}.`
-                : "¿Qué tenés ganas de conocer?"}
-            </p>
-            <div className="asis-chips">
-              {sugerencias.map((s) => (
-                <button key={s} type="button" className="asis-chip" onClick={() => enviar(s)}>
-                  {s}
-                </button>
-              ))}
-            </div>
+        <div className="asis-fila asis-fila-assistant">
+          <Mateito tamano={34} variante="cara" className="asis-avatar" />
+          <div className="asis-msg asis-assistant asis-presentacion">{presentacion}</div>
+        </div>
+
+        {mensajes.length === 0 && (
+          <div className="asis-chips">
+            {sugerencias.map((s) => (
+              <button key={s} type="button" className="asis-chip" onClick={() => enviar(s)}>
+                {s}
+              </button>
+            ))}
           </div>
-        ) : (
-          mensajes.map((m, i) => (
-            <div key={i} className={`asis-msg asis-${m.role}`}>
+        )}
+
+        {mensajes.map((m, i) => (
+          <div key={i} className={`asis-fila asis-fila-${m.role}`}>
+            {m.role === "assistant" && <Mateito tamano={34} variante="cara" className="asis-avatar" />}
+            <div className={`asis-msg asis-${m.role}`}>
               {m.content ||
                 (esperandoPrimerToken && i === mensajes.length - 1 ? (
-                  <span className="asis-escribiendo" aria-label="El asistente está escribiendo">
+                  <span className="asis-escribiendo" aria-label="Mateito está escribiendo">
                     <span />
                     <span />
                     <span />
                   </span>
                 ) : null)}
             </div>
-          ))
-        )}
+          </div>
+        ))}
       </div>
 
       {error && (
@@ -146,7 +166,7 @@ function Asistente({ provincia }) {
           rows={1}
           value={texto}
           maxLength={2000}
-          placeholder="Escribí tu pregunta…"
+          placeholder="Preguntale a Mateito…"
           onChange={(e) => setTexto(e.target.value)}
           onKeyDown={(e) => {
             if (e.key === "Enter" && !e.shiftKey) {

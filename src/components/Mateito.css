@@ -1,0 +1,7 @@
+.mateito {
+  display: block;
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--vm-crema-2);
+}
