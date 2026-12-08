@@ -1,0 +1,87 @@
+.cred {
+  background: var(--vm-crema);
+}
+
+/* Cabecera oscura: el navbar es transparente y con texto blanco, así se lee */
+.cred-cabecera {
+  padding: calc(var(--vm-nav-alto) + clamp(2.5rem, 6vw, 4.5rem)) 0 clamp(2.5rem, 6vw, 4rem);
+  background: var(--vm-tinta);
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.cred-cabecera .vm-titulo {
+  color: #fff;
+}
+
+.cred-cabecera .vm-eyebrow {
+  color: var(--vm-naranja);
+}
+
+.cred-cabecera p {
+  max-width: 62ch;
+  margin-top: 1rem;
+  font-size: 1.1rem;
+}
+
+.cred-cabecera a {
+  color: #fff;
+}
+
+.cred-cuerpo {
+  display: grid;
+  gap: 2.5rem;
+  padding-block: 3rem 5rem;
+}
+
+.cred-grupo h2 {
+  margin-bottom: 0.75rem;
+  font-family: var(--vm-display);
+  font-size: 1.35rem;
+}
+
+.cred-grupo h2 a {
+  color: var(--vm-tinta);
+  text-decoration: none;
+}
+
+.cred-grupo h2 a:hover {
+  color: var(--vm-tierra);
+}
+
+.cred-grupo ul {
+  list-style: none;
+  border-top: 1px solid rgba(74, 56, 38, 0.18);
+}
+
+.cred-item {
+  display: grid;
+  gap: 0.15rem 1.5rem;
+  padding-block: 0.7rem;
+  border-bottom: 1px solid rgba(74, 56, 38, 0.18);
+  font-size: 0.98rem;
+}
+
+@media (min-width: 760px) {
+  .cred-item {
+    grid-template-columns: 14rem 1fr;
+  }
+}
+
+.cred-etiqueta {
+  font-family: var(--vm-display);
+  font-weight: 700;
+  color: var(--vm-cafe);
+}
+
+.cred-detalle {
+  color: var(--vm-cafe);
+  overflow-wrap: anywhere; /* nombres de archivo largos sin espacios */
+}
+
+.cred-detalle a {
+  color: var(--vm-tierra);
+}
+
+.cred-cambios {
+  color: rgba(74, 56, 38, 0.75);
+}

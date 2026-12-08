@@ -95,6 +95,9 @@ Toda provincia sigue exactamente el formato de `salta.json`. Cantidades fijas (e
 - `estilo.acento` debe contrastar con texto blanco; `estilo.paleta` son 5 colores (de arriba hacia abajo).
 - Imágenes: rutas en `hero` y `lugares[].imagen` (`/provincias/<slug>/*.webp`). Si no existen,
   se usan degradés de `estilo` y `lugares[].color` — no es un bug.
+- **Créditos**: toda imagen de terceros necesita su entrada en `src/data/creditos.json`
+  (autor, licencia, fuente; se muestra en `/creditos`). Si cambiás o borrás una imagen, actualizá
+  su crédito. No subas imágenes sin autor y licencia claros.
 - No inventes precios, horarios ni alojamientos en los JSON (misma regla que el asistente).
 - Agregar/editar una provincia **no requiere tocar código**; el sitio y `server-py` leen los JSON.
 

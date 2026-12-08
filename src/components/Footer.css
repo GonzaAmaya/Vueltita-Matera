@@ -1,0 +1,140 @@
+/* Colores sobreescribibles: las landings de provincia usan su "noche" y su acento */
+.pie {
+  --pie-fondo: #141414;
+  --pie-acento: var(--vm-naranja);
+  background: var(--pie-fondo);
+  color: rgba(255, 255, 255, 0.72);
+  font-family: var(--vm-display);
+  font-size: 0.95rem;
+}
+
+/* Reset propio: en las provincias el pie vive dentro de .prov, cuyos estilos
+   de h2 y p (tamaños grandes, márgenes) no deben llegar acá */
+footer.pie p {
+  margin: 0;
+  max-width: none;
+}
+
+.pie-grilla {
+  display: grid;
+  gap: 2.5rem;
+  padding-block: 3.5rem 2.5rem;
+}
+
+@media (min-width: 760px) {
+  .pie-grilla {
+    grid-template-columns: 1.3fr 1fr 1.3fr;
+    gap: 3rem;
+  }
+}
+
+.pie-logo {
+  width: 55px;
+  height: 58px;
+  object-fit: contain;
+}
+
+.pie .pie-nombre {
+  margin-top: 0.85rem;
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.pie .pie-lema {
+  margin-top: 0.4rem;
+  max-width: 32ch;
+  font-family: var(--vm-texto);
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.pie .pie-titulo {
+  margin: 0 0 0.9rem;
+  font-family: var(--vm-display);
+  line-height: 1.3;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.pie-col ul {
+  list-style: none;
+  display: grid;
+  gap: 0.1rem;
+}
+
+/* Área táctil cómoda en celular sin cambiar cómo se ve la lista */
+.pie-col li a {
+  display: inline-block;
+  padding-block: 0.4rem;
+}
+
+.pie a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.pie-col a:hover,
+.pie-col a:focus-visible {
+  color: var(--pie-acento);
+}
+
+.pie .pie-aviso {
+  max-width: 40ch;
+  font-family: var(--vm-texto);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.pie-legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  padding-block: 1.25rem 1.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.pie-legal .pie-creditos {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pie-legal .pie-creditos:hover {
+  color: var(--pie-acento);
+}
+
+.pie-arriba {
+  margin-left: auto;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.pie-arriba:hover {
+  border-color: var(--pie-acento);
+  color: var(--pie-acento);
+}
+
+.pie a:focus-visible,
+.pie-arriba:focus-visible {
+  outline-color: var(--pie-acento);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pie a,
+  .pie-arriba {
+    transition: none;
+  }
+}

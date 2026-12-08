@@ -1,0 +1,965 @@
+{
+  "sitio": [],
+  "imagenes": {
+    "/provincias/buenos-aires/delta-del-tigre.webp": {
+      "titulo": "Canales del Delta de Tigre 03",
+      "autor": "ProtoplasmaKid",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Canales_del_Delta_de_Tigre_03.jpg"
+    },
+    "/provincias/buenos-aires/hero.webp": {
+      "titulo": "Cosechando en San Agustín",
+      "autor": "Eduardo N. Fortes",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Cosechando_en_San_Agust%C3%ADn.jpg"
+    },
+    "/provincias/buenos-aires/mar-del-plata.webp": {
+      "titulo": "Casino de Mar del Plata y fuente del Milenio",
+      "autor": "Dario Alpern",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Casino_de_Mar_del_Plata_y_fuente_del_Milenio.jpg"
+    },
+    "/provincias/buenos-aires/san-antonio-de-areco.webp": {
+      "titulo": "Plaza Ruiz de Arellano, San Antonio de Areco, Buenos Aires",
+      "autor": "Banfield",
+      "licencia": "Dominio público",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Plaza_Ruiz_de_Arellano,_San_Antonio_de_Areco,_Buenos_Aires.jpg"
+    },
+    "/provincias/buenos-aires/sierra-de-la-ventana.webp": {
+      "titulo": "Cerro Ventana por D2000",
+      "autor": "Diegazo2000",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Cerro_Ventana_por_D2000.JPG"
+    },
+    "/provincias/buenos-aires/tandil.webp": {
+      "titulo": "Actual Piedra movediza",
+      "autor": "Giselatini",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Actual_Piedra_movediza.jpg"
+    },
+    "/provincias/catamarca/campo-de-piedra-pomez.webp": {
+      "titulo": "Campo de Piedra Pómez, Catamarca, Argentina",
+      "autor": "Rodolfo Pace",
+      "licencia": "CC BY 2.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by/2.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Campo_de_Piedra_P%C3%B3mez,_Catamarca,_Argentina.jpg"
+    },
+    "/provincias/catamarca/el-shincal-de-quimivil.webp": {
+      "titulo": "Shincal de Quimivil 2",
+      "autor": "Ministerio de Cultura de la Nación",
+      "licencia": "CC BY-SA 2.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Shincal_de_Quimivil_2.jpg"
+    },
+    "/provincias/catamarca/fiambala.webp": {
+      "titulo": "Dunas de Taton. Catamarca",
+      "autor": "Sonia Concioni",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Dunas_de_Taton._Catamarca.JPG"
+    },
+    "/provincias/catamarca/hero.webp": {
+      "titulo": "Sierras de Fiambalá - panoramio",
+      "autor": "Elvis Boaventura",
+      "licencia": "CC BY 3.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by/3.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Sierras_de_Fiambal%C3%A1_-_panoramio.jpg"
+    },
+    "/provincias/catamarca/ruta-de-los-seismiles.webp": {
+      "titulo": "Volcan Incahuasi - 6.638 m.s.n.m. - panoramio",
+      "autor": "Elvis Boaventura",
+      "licencia": "CC BY 3.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by/3.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Volcan_Incahuasi_-_6.638_m.s.n.m._-_panoramio.jpg"
+    },
+    "/provincias/catamarca/san-fernando-del-valle.webp": {
+      "titulo": "Catamarca - San Fernando del Valle de Catamarca - Catedral de Catamarca 01",
+      "autor": "Loco085",
+      "licencia": "CC BY-SA 3.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Catamarca_-_San_Fernando_del_Valle_de_Catamarca_-_Catedral_de_Catamarca_01.jpg"
+    },
+    "/provincias/chaco/campo-del-cielo.webp": {
+      "titulo": "ID H003 Campo del Cielo 7864",
+      "autor": "Carlos Zito",
+      "licencia": "CC BY-SA 3.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:ID_H003_Campo_del_Cielo_7864.jpg"
+    },
+    "/provincias/chaco/el-impenetrable.webp": {
+      "titulo": "Dry Chaco",
+      "autor": "Valerio Pillar",
+      "licencia": "CC BY-SA 2.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Dry_Chaco.jpg"
+    },
+    "/provincias/chaco/hero.webp": {
+      "titulo": "Carpincho lake in National park Chaco",
+      "autor": "Pertile",
+      "licencia": "CC BY-SA 3.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Carpincho_lake_in_National_park_Chaco.JPG"
+    },
+    "/provincias/chaco/isla-del-cerrito.webp": {
+      "titulo": "Isla del Cerrito Chapel and Paraná River",
+      "autor": "Pertile",
+      "licencia": "CC BY 3.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by/3.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Isla_del_Cerrito_Chapel_and_Paran%C3%A1_River.jpg"
+    },
+    "/provincias/chaco/parque-nacional-chaco.webp": {
+      "titulo": "Chaco Province-Chaco National Park2",
+      "autor": "Valerio Pillar",
+      "licencia": "CC BY-SA 2.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Chaco_Province-Chaco_National_Park2.jpg"
+    },
+    "/provincias/chaco/resistencia.webp": {
+      "titulo": "Escultura Homenaje Inmigrantes Resistencia",
+      "autor": "Pertile",
+      "licencia": "CC BY-SA 3.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Escultura_Homenaje_Inmigrantes_Resistencia.jpg"
+    },
+    "/provincias/chubut/esquel-y-la-trochita.webp": {
+      "titulo": "LaTrochita20EnEstacionEsquel1",
+      "autor": "PatagoniaArgentina",
+      "licencia": "CC BY-SA 3.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:LaTrochita20EnEstacionEsquel1.jpg"
+    },
+    "/provincias/chubut/gaiman.webp": {
+      "titulo": "Capilla Bethel, Gaiman, Chubut",
+      "autor": "Ministerio de Cultura de la Nación",
+      "licencia": "CC BY-SA 2.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Capilla_Bethel,_Gaiman,_Chubut.jpg"
+    },
+    "/provincias/chubut/hero.webp": {
+      "titulo": "Punta Ninfas, Chubut.",
+      "autor": "Shenbe",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Punta_Ninfas,_Chubut..jpg"
+    },
+    "/provincias/chubut/parque-nacional-los-alerces.webp": {
+      "titulo": "Parque Los Alerces - Lago",
+      "autor": "TitiNicola",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Parque_Los_Alerces_-_Lago.jpg"
+    },
+    "/provincias/chubut/peninsula-valdes.webp": {
+      "titulo": "Ballena Franca Austral",
+      "autor": "CarlosCecche",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Ballena_Franca_Austral.JPG"
+    },
+    "/provincias/chubut/punta-tombo.webp": {
+      "titulo": "Pingüinera Punta Tombo",
+      "autor": "Gabriel Miranda",
+      "licencia": "CC BY-SA 3.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Ping%C3%BCinera_Punta_Tombo.jpg"
+    },
+    "/provincias/ciudad-de-buenos-aires/hero.webp": {
+      "titulo": "20181210 OBELISCO VISTA IMG 6525",
+      "autor": "Enrico Fantoni / Subse Contenidos / GCBA",
+      "licencia": "CC BY 2.5 ar",
+      "licenciaUrl": "https://creativecommons.org/licenses/by/2.5/ar/deed.en",
+      "fuente": "https://commons.wikimedia.org/wiki/File:20181210_OBELISCO_VISTA_IMG_6525.jpg"
+    },
+    "/provincias/ciudad-de-buenos-aires/la-boca-y-caminito.webp": {
+      "titulo": "Casa en Caminito, La Boca, Buenos Aires",
+      "autor": "Sombra Inquieta",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Casa_en_Caminito,_La_Boca,_Buenos_Aires.jpg"
+    },
+    "/provincias/ciudad-de-buenos-aires/palermo.webp": {
+      "titulo": "Buenos Aires - Jardín Japonés - 200806a",
+      "autor": "Luis Argerich from Buenos Aires, Argentina",
+      "licencia": "CC BY 2.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by/2.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Buenos_Aires_-_Jard%C3%ADn_Japon%C3%A9s_-_200806a.jpg"
+    },
+    "/provincias/ciudad-de-buenos-aires/recoleta.webp": {
+      "titulo": "Cementerio de la Recoleta 4",
+      "autor": "Mister Roboto",
+      "licencia": "CC BY-SA 3.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Cementerio_de_la_Recoleta_4.JPG",
+      "cambios": "Recortada"
+    },
+    "/provincias/ciudad-de-buenos-aires/san-telmo.webp": {
+      "titulo": "Street in San Telmo Buenos Aires Argentina",
+      "autor": "amanderson2",
+      "licencia": "CC BY 2.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by/2.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Street_in_San_Telmo_Buenos_Aires_Argentina.jpg"
+    },
+    "/provincias/ciudad-de-buenos-aires/teatro-colon-y-avenida-de-mayo.webp": {
+      "titulo": "Fachada del Teatro Colón en Buenos Aires, Argentina",
+      "autor": "EEJCC",
+      "licencia": "CC0",
+      "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Fachada_del_Teatro_Col%C3%B3n_en_Buenos_Aires,_Argentina.jpg"
+    },
+    "/provincias/cordoba/hero.webp": {
+      "titulo": "Altas Cumbres, provincia de Córdoba",
+      "autor": "Gustavo Adrián Salvini",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Altas_Cumbres,_provincia_de_C%C3%B3rdoba.jpg"
+    },
+    "/provincias/corrientes/corrientes-capital.webp": {
+      "titulo": "General Belgrano Bridge and Corrientes beach",
+      "autor": "Pertile",
+      "licencia": "CC BY 3.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by/3.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:General_Belgrano_Bridge_and_Corrientes_beach.jpg"
+    },
+    "/provincias/corrientes/goya.webp": {
+      "titulo": "Iglesia Catedral Nuestra Señora del Rosario, Goya",
+      "autor": "Alpertron",
+      "licencia": "CC BY-SA 3.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Iglesia_Catedral_Nuestra_Se%C3%B1ora_del_Rosario,_Goya.jpg"
+    },
+    "/provincias/corrientes/hero.webp": {
+      "titulo": "ATARDECER DEL IBERA 6",
+      "autor": "Norbertoturista",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:ATARDECER_DEL_IBERA_6.JPG"
+    },
+    "/provincias/corrientes/paso-de-la-patria.webp": {
+      "titulo": "Río Paraná Paso de la Patria 3",
+      "autor": "© 2006 Carla Antonini",
+      "licencia": "CC BY-SA 2.5 ar",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/2.5/ar/deed.en",
+      "fuente": "https://commons.wikimedia.org/wiki/File:R%C3%ADo_Paran%C3%A1_Paso_de_la_Patria_3.jpg"
+    },
+    "/provincias/corrientes/yapeyu.webp": {
+      "titulo": "Yapeyú-Corrientes-Argentina (29647623441)",
+      "autor": "Miguel",
+      "licencia": "CC BY-SA 2.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Yapey%C3%BA-Corrientes-Argentina_(29647623441).jpg"
+    },
+    "/provincias/entre-rios/colon.webp": {
+      "titulo": "Aprender (Entre Ríos) - Colon - Costa (03)",
+      "autor": "Consejo General de Educación de Entre Ríos",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Aprender_(Entre_R%C3%ADos)_-_Colon_-_Costa_(03).jpg"
+    },
+    "/provincias/entre-rios/gualeguaychu.webp": {
+      "titulo": "Costanera de Gualeguaychú - panoramio (2)",
+      "autor": "Walter Nieto",
+      "licencia": "CC BY-SA 3.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Costanera_de_Gualeguaych%C3%BA_-_panoramio_(2).jpg"
+    },
+    "/provincias/entre-rios/hero.webp": {
+      "titulo": "Yatay Palms, El Palmar, Entre Rios, Argentina, 1 Jan. 2011 - Flickr - PhillipC",
+      "autor": "Phillip Capper from Wellington, New Zealand",
+      "licencia": "CC BY 2.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by/2.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Yatay_Palms,_El_Palmar,_Entre_Rios,_Argentina,_1_Jan._2011_-_Flickr_-_PhillipC.jpg"
+    },
+    "/provincias/entre-rios/palacio-san-jose.webp": {
+      "titulo": "Patio de honor y torre del Palacio San Jose 3",
+      "autor": "Kved",
+      "licencia": "CC BY-SA 3.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Patio_de_honor_y_torre_del_Palacio_San_Jose_3.jpg"
+    },
+    "/provincias/entre-rios/parque-nacional-el-palmar.webp": {
+      "titulo": "El Palmar Plains",
+      "autor": "Joshua Stone",
+      "licencia": "CC BY-SA 3.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:El_Palmar_Plains.JPG"
+    },
+    "/provincias/entre-rios/termas-de-federacion.webp": {
+      "titulo": "Parque Acuático Termal, Federación Entre Ríos",
+      "autor": "Lpaiva83",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Parque_Acu%C3%A1tico_Termal,_Federaci%C3%B3n_Entre_R%C3%ADos.jpg"
+    },
+    "/provincias/formosa/banado-la-estrella.webp": {
+      "titulo": "Bañado de la Estrella, Formosa, Argentina - panoramio",
+      "autor": "rodoluca",
+      "licencia": "CC BY-SA 3.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Ba%C3%B1ado_de_la_Estrella,_Formosa,_Argentina_-_panoramio.jpg"
+    },
+    "/provincias/formosa/clorinda.webp": {
+      "titulo": "Río Pilcomayo visto desde el Puente Internacional San Ignacio de Loyola- a la izquierda, Puerto Falcón (Presidente Hayes, Paraguay); a la derecha, Clorinda (Formosa, Argentina)",
+      "autor": "Ulises Icardi",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:R%C3%ADo_Pilcomayo_visto_desde_el_Puente_Internacional_San_Ignacio_de_Loyola-_a_la_izquierda,_Puerto_Falc%C3%B3n_(Presidente_Hayes,_Paraguay);_a_la_derecha,_Clorinda_(Formosa,_Argentina).jpg"
+    },
+    "/provincias/formosa/formosa-capital.webp": {
+      "titulo": "Vista Costanera - panoramio",
+      "autor": "Fernando Locatelli",
+      "licencia": "CC BY 3.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by/3.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Vista_Costanera_-_panoramio.jpg"
+    },
+    "/provincias/formosa/hero.webp": {
+      "titulo": "Bañado La Estrella",
+      "autor": "Pablomcordoba",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Ba%C3%B1ado_La_Estrella.jpg"
+    },
+    "/provincias/formosa/laguna-herradura.webp": {
+      "titulo": "Laguna herradura",
+      "autor": "Tencho",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Laguna_herradura.jpg"
+    },
+    "/provincias/formosa/parque-nacional-rio-pilcomayo.webp": {
+      "titulo": "Nanduesenpnriopilcomayo",
+      "autor": "Tencho",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Nanduesenpnriopilcomayo.jpg"
+    },
+    "/provincias/jujuy/hero.webp": {
+      "titulo": "Quebrada de Humahuaca 01",
+      "autor": "Bernard Gagnon",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Quebrada_de_Humahuaca_01.jpg"
+    },
+    "/provincias/jujuy/humahuaca.webp": {
+      "titulo": "Panoramica del Monumento al indio",
+      "autor": "Abeljorge",
+      "licencia": "CC BY-SA 3.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Panoramica_del_Monumento_al_indio.JPG"
+    },
+    "/provincias/jujuy/purmamarca.webp": {
+      "titulo": "Cerro de los siete colores",
+      "autor": "Humawaka",
+      "licencia": "CC BY-SA 3.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Cerro_de_los_siete_colores.JPG"
+    },
+    "/provincias/jujuy/salinas-grandes.webp": {
+      "titulo": "Salinas grandes-piletas",
+      "autor": "Gonzalo Rivero",
+      "licencia": "CC BY-SA 3.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Salinas_grandes-piletas.jpg"
+    },
+    "/provincias/jujuy/serrania-de-hornocal.webp": {
+      "titulo": "Hornocal",
+      "autor": "Lahi",
+      "licencia": "CC BY-SA 3.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Hornocal.JPG"
+    },
+    "/provincias/jujuy/tilcara.webp": {
+      "titulo": "Provincia de Jujuy - Tilcara - Vista del Pucará de Tilcara 3",
+      "autor": "Galio",
+      "licencia": "CC BY-SA 3.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Provincia_de_Jujuy_-_Tilcara_-_Vista_del_Pucar%C3%A1_de_Tilcara_3.JPG"
+    },
+    "/provincias/la-pampa/embalse-casa-de-piedra.webp": {
+      "titulo": "Embalse de Casa de Piedra 14",
+      "autor": "KehDon",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Embalse_de_Casa_de_Piedra_14.jpg"
+    },
+    "/provincias/la-pampa/hero.webp": {
+      "titulo": "Atardecer en el caldenal (8280706996)",
+      "autor": "Juanedc from Zaragoza, España",
+      "licencia": "CC BY 2.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by/2.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Atardecer_en_el_caldenal_(8280706996).jpg"
+    },
+    "/provincias/la-pampa/parque-luro.webp": {
+      "titulo": "Parque Luro - Fachada norte de la casa",
+      "autor": "Mauryfrapi",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Parque_Luro_-_Fachada_norte_de_la_casa.JPG"
+    },
+    "/provincias/la-pampa/parque-nacional-lihue-calel.webp": {
+      "titulo": "Parque Nacional Lihue Calel, La Pampa, Argentina . - panoramio (6)",
+      "autor": "Horacio_Fernandez",
+      "licencia": "CC BY 3.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by/3.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Parque_Nacional_Lihue_Calel,_La_Pampa,_Argentina_._-_panoramio_(6).jpg"
+    },
+    "/provincias/la-pampa/pueblos-del-este.webp": {
+      "titulo": "General Pico, La Pampa Province, Argentina - panoramio",
+      "autor": "ANDY ABIR ALAN",
+      "licencia": "CC BY-SA 3.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:General_Pico,_La_Pampa_Province,_Argentina_-_panoramio.jpg"
+    },
+    "/provincias/la-pampa/santa-rosa.webp": {
+      "titulo": "Laguna Don Tomás",
+      "autor": "Juanedc",
+      "licencia": "CC BY 2.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by/2.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Laguna_Don_Tom%C3%A1s.jpg"
+    },
+    "/provincias/la-rioja/chilecito.webp": {
+      "titulo": "Vista de chilecito",
+      "autor": "Paulakindsvater",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Vista_de_chilecito.jpg"
+    },
+    "/provincias/la-rioja/cuesta-de-miranda.webp": {
+      "titulo": "Cuesta de Miranda",
+      "autor": "Herver",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Cuesta_de_Miranda.jpg"
+    },
+    "/provincias/la-rioja/dique-los-sauces.webp": {
+      "titulo": "Dique Los Sauces en Sanagasta",
+      "autor": "Necman etcetera",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Dique_Los_Sauces_en_Sanagasta.jpg"
+    },
+    "/provincias/la-rioja/hero.webp": {
+      "titulo": "La Cuesta de Miranda, La Rioja",
+      "autor": "Kevin Jones",
+      "licencia": "CC BY-SA 2.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:La_Cuesta_de_Miranda,_La_Rioja.jpg"
+    },
+    "/provincias/la-rioja/laguna-brava.webp": {
+      "titulo": "Laguna Brava (La Rioja, Argentina)",
+      "autor": "Gedankenstuecke",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Laguna_Brava_(La_Rioja,_Argentina).jpg"
+    },
+    "/provincias/la-rioja/parque-nacional-talampaya.webp": {
+      "titulo": "El Cañon",
+      "autor": "Carlos Berzzi",
+      "licencia": "CC BY-SA 3.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:El_Ca%C3%B1on.JPG"
+    },
+    "/provincias/mendoza/aconcagua-y-alta-montana.webp": {
+      "titulo": "Puente del Inca 01",
+      "autor": "Bernard Gagnon",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Puente_del_Inca_01.jpg"
+    },
+    "/provincias/mendoza/hero.webp": {
+      "titulo": "Aconcagua (Mendoza) 2022-11 (2)",
+      "autor": "Mauricio V. Genta",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Aconcagua_(Mendoza)_2022-11_(2).jpg"
+    },
+    "/provincias/mendoza/lujan-de-cuyo-y-maipu.webp": {
+      "titulo": "Bodega chakana viñedo camino",
+      "autor": "Juan Pelizzatti",
+      "licencia": "CC BY 3.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by/3.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Bodega_chakana_vi%C3%B1edo_camino.jpg"
+    },
+    "/provincias/mendoza/malargue.webp": {
+      "titulo": "Payunia different landscapes",
+      "autor": "Matito",
+      "licencia": "CC BY-SA 2.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Payunia_different_landscapes.jpg"
+    },
+    "/provincias/mendoza/san-rafael-y-canon-del-atuel.webp": {
+      "titulo": "Cañon del Atuel - panoramio",
+      "autor": "Elvis Boaventura",
+      "licencia": "CC BY 3.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by/3.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Ca%C3%B1on_del_Atuel_-_panoramio.jpg"
+    },
+    "/provincias/mendoza/valle-de-uco.webp": {
+      "titulo": "Viñas en Tupungato Mendoza",
+      "autor": "Daniel Velasquez",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Vi%C3%B1as_en_Tupungato_Mendoza.jpg"
+    },
+    "/provincias/misiones/cataratas-del-iguazu.webp": {
+      "titulo": "Boca de la Garganta del Diablo en Cataratas del Iguazú 01",
+      "autor": "MIKEMDP",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Boca_de_la_Garganta_del_Diablo_en_Cataratas_del_Iguaz%C3%BA_01.jpg"
+    },
+    "/provincias/misiones/hero.webp": {
+      "titulo": "Iguazu falls 01",
+      "autor": "Wikistayj",
+      "licencia": "CC0",
+      "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Iguazu_falls_01.jpg"
+    },
+    "/provincias/misiones/minas-de-wanda.webp": {
+      "titulo": "Mina Wanda 1994 05",
+      "autor": "LBM1948",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Mina_Wanda_1994_05.jpg"
+    },
+    "/provincias/misiones/posadas.webp": {
+      "titulo": "Costanera-posadas-2",
+      "autor": "Loco085 msg",
+      "licencia": "CC BY-SA 2.5",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Costanera-posadas-2.jpg"
+    },
+    "/provincias/misiones/saltos-del-mocona.webp": {
+      "titulo": "Mocona2",
+      "autor": "Leandro Kibisz (Loco085)",
+      "licencia": "CC BY-SA 2.5",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Mocona2.jpg"
+    },
+    "/provincias/misiones/san-ignacio-mini.webp": {
+      "titulo": "San Ignacio Miní-2",
+      "autor": "Hic et nunc, obra derivada de una foto de Juan",
+      "licencia": "CC BY 2.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by/2.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:San_Ignacio_Min%C3%AD-2.jpg"
+    },
+    "/provincias/neuquen/hero.webp": {
+      "titulo": "J28 085 Volcán Lanín",
+      "autor": "Falk2",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:J28_085_Volc%C3%A1n_Lan%C3%ADn.jpg"
+    },
+    "/provincias/neuquen/ruta-de-los-siete-lagos.webp": {
+      "titulo": "Lago Espejo Chico 2",
+      "autor": "Claudio Elias",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Lago_Espejo_Chico_2.jpg"
+    },
+    "/provincias/neuquen/san-martin-de-los-andes.webp": {
+      "titulo": "Vista de la ciudad de San Martin de los Andes desde Mirador Bandurrias",
+      "autor": "Albasmalko",
+      "licencia": "CC BY-SA 3.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Vista_de_la_ciudad_de_San_Martin_de_los_Andes_desde_Mirador_Bandurrias.JPG"
+    },
+    "/provincias/neuquen/villa-el-chocon.webp": {
+      "titulo": "Los Gigantes - Villa El Chocón",
+      "autor": "Juancruzcipo",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Los_Gigantes_-_Villa_El_Choc%C3%B3n.jpg"
+    },
+    "/provincias/neuquen/villa-la-angostura.webp": {
+      "titulo": "Villa la Angostura ,Argentina",
+      "autor": "Pambas73",
+      "licencia": "CC BY-SA 3.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Villa_la_Angostura_,Argentina.JPG"
+    },
+    "/provincias/neuquen/villa-pehuenia-y-caviahue.webp": {
+      "titulo": "Villa Pehuenia",
+      "autor": "Alice58",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Villa_Pehuenia.jpg"
+    },
+    "/provincias/rio-negro/alto-valle.webp": {
+      "titulo": "Otoño alto valle - Gral Roca",
+      "autor": "Mflorce",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Oto%C3%B1o_alto_valle_-_Gral_Roca.jpg"
+    },
+    "/provincias/rio-negro/bariloche.webp": {
+      "titulo": "Vista panorámica de San Carlos de Bariloche",
+      "autor": "Bautista Da Costa Castro",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Vista_panor%C3%A1mica_de_San_Carlos_de_Bariloche.jpg"
+    },
+    "/provincias/rio-negro/cerro-catedral.webp": {
+      "titulo": "Bariloche Radiante I",
+      "autor": "BeluLombari",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Bariloche_Radiante_I.JPG"
+    },
+    "/provincias/rio-negro/el-bolson.webp": {
+      "titulo": "Piltriquitron desde El Bolsón",
+      "autor": "Gastón Cuello",
+      "licencia": "CC BY-SA 3.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Piltriquitron_desde_El_Bols%C3%B3n.jpg"
+    },
+    "/provincias/rio-negro/hero.webp": {
+      "titulo": "Llao Llao Peninsula",
+      "autor": "Fernando",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Llao_Llao_Peninsula.jpg"
+    },
+    "/provincias/rio-negro/las-grutas.webp": {
+      "titulo": "Playa de Las Grutas por D2000",
+      "autor": "Diegazo2000",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Playa_de_Las_Grutas_por_D2000.JPG"
+    },
+    "/provincias/salta/cachi.webp": {
+      "titulo": "Street in Cachi, Argentina 01",
+      "autor": "Bernard Gagnon",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Street_in_Cachi,_Argentina_01.jpg"
+    },
+    "/provincias/salta/cafayate.webp": {
+      "titulo": "Cafayate vineyard",
+      "autor": "Micah MacAllen",
+      "licencia": "CC BY-SA 2.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Cafayate_vineyard.jpg"
+    },
+    "/provincias/salta/ciudad.webp": {
+      "titulo": "Iglesia San Francisco, Salta 01",
+      "autor": "Bernard Gagnon",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Iglesia_San_Francisco,_Salta_01.jpg"
+    },
+    "/provincias/salta/conchas.webp": {
+      "titulo": "Quebrada de las Conchas, provincia de Salta",
+      "autor": "Bachelot Pierre J-P",
+      "licencia": "CC BY-SA 3.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Quebrada_de_las_Conchas,_provincia_de_Salta.jpg"
+    },
+    "/provincias/salta/hero.webp": {
+      "titulo": "Cachi Salta Norte Argentina",
+      "autor": "Jamiledsp",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Cachi_Salta_Norte_Argentina.jpg"
+    },
+    "/provincias/salta/salinas.webp": {
+      "titulo": "Salinas Grandes (Jujuy and Salta) 02",
+      "autor": "Bernard Gagnon",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Salinas_Grandes_(Jujuy_and_Salta)_02.jpg"
+    },
+    "/provincias/san-juan/barreal-y-calingasta.webp": {
+      "titulo": "Pampa del Leoncito en San Juan",
+      "autor": "MyName (SergioN (talk))",
+      "licencia": "CC BY-SA 3.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Pampa_del_Leoncito_en_San_Juan.JPG"
+    },
+    "/provincias/san-juan/difunta-correa.webp": {
+      "titulo": "Escalera en el Santuario de la Difunta Correa",
+      "autor": "Darío Alpern",
+      "licencia": "CC BY-SA 3.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Escalera_en_el_Santuario_de_la_Difunta_Correa.jpg"
+    },
+    "/provincias/san-juan/dique-cuesta-del-viento.webp": {
+      "titulo": "Emabalse Cuesta del Viento, dpto. Iglesia, prov. de San Juan, Argentina",
+      "autor": "M.Bustos",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Emabalse_Cuesta_del_Viento,_dpto._Iglesia,_prov._de_San_Juan,_Argentina.jpg"
+    },
+    "/provincias/san-juan/hero.webp": {
+      "titulo": "A - Valle de la Luna, el hongo, San Juan, Argentina",
+      "autor": "M.Bustos",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:A_-_Valle_de_la_Luna,_el_hongo,_San_Juan,_Argentina.jpg"
+    },
+    "/provincias/san-juan/ischigualasto.webp": {
+      "titulo": "El Submarino 14",
+      "autor": "Carlos Berzzi",
+      "licencia": "CC BY-SA 3.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:El_Submarino_14.jpg"
+    },
+    "/provincias/san-juan/ruta-del-vino.webp": {
+      "titulo": "Viñedos en la provincia de San Juan, Argentina",
+      "autor": "EagLau",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Vi%C3%B1edos_en_la_provincia_de_San_Juan,_Argentina.jpg"
+    },
+    "/provincias/san-luis/el-trapiche.webp": {
+      "titulo": "Puente La Salada - San Luis, El Trapiche",
+      "autor": "Yair66",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Puente_La_Salada_-_San_Luis,_El_Trapiche.jpg"
+    },
+    "/provincias/san-luis/hero.webp": {
+      "titulo": "Sierra de las Quijadas National Park",
+      "autor": "Piero Teardo",
+      "licencia": "CC BY-SA 2.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Sierra_de_las_Quijadas_National_Park.jpg"
+    },
+    "/provincias/san-luis/la-carolina.webp": {
+      "titulo": "Carolina-San Luis-Argentina",
+      "autor": "miroab",
+      "licencia": "CC BY-SA 2.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Carolina-San_Luis-Argentina.jpg"
+    },
+    "/provincias/san-luis/merlo.webp": {
+      "titulo": "Merlo valleys",
+      "autor": "daniel scaramella",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Merlo_valleys.JPG"
+    },
+    "/provincias/san-luis/potrero-de-los-funes.webp": {
+      "titulo": "Lago Potrero de los Funes",
+      "autor": "Darío Alpern",
+      "licencia": "CC BY-SA 3.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Lago_Potrero_de_los_Funes.jpg"
+    },
+    "/provincias/san-luis/sierra-de-las-quijadas.webp": {
+      "titulo": "Potrero de la Aguada Parque Nacional Sierra de las Quijadas",
+      "autor": "Dave Lonsdale",
+      "licencia": "CC BY 2.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by/2.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Potrero_de_la_Aguada_Parque_Nacional_Sierra_de_las_Quijadas.jpg"
+    },
+    "/provincias/santa-cruz/cueva-de-las-manos.webp": {
+      "titulo": "Cueva de las Manos (6811931046)",
+      "autor": "Pablo A. Gimenez from Buenos Aires, Argentina",
+      "licencia": "CC BY-SA 2.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Cueva_de_las_Manos_(6811931046).jpg"
+    },
+    "/provincias/santa-cruz/el-calafate.webp": {
+      "titulo": "Spegazzini Glacier 2023",
+      "autor": "Fernando",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Spegazzini_Glacier_2023.jpg"
+    },
+    "/provincias/santa-cruz/el-chalten.webp": {
+      "titulo": "Fitz Roy massif 2015 2",
+      "autor": "Fredlyfish4",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Fitz_Roy_massif_2015_2.JPG"
+    },
+    "/provincias/santa-cruz/glaciar-perito-moreno.webp": {
+      "titulo": "Glaciar Perito Moreno7 - Argentina",
+      "autor": "Diego Delso",
+      "licencia": "CC BY-SA 3.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Glaciar_Perito_Moreno7_-_Argentina.JPG"
+    },
+    "/provincias/santa-cruz/hero.webp": {
+      "titulo": "Fitz Roy El Chalten sunrise-13",
+      "autor": "Almonroth",
+      "licencia": "CC BY-SA 3.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Fitz_Roy_El_Chalten_sunrise-13.jpg"
+    },
+    "/provincias/santa-cruz/puerto-deseado.webp": {
+      "titulo": "Costas santacreceñas, anfitrionas privilegiadas",
+      "autor": "Noelia Locicero",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Costas_santacrece%C3%B1as,_anfitrionas_privilegiadas.JPG"
+    },
+    "/provincias/santa-fe/costanera-e-islas-de-rosario.webp": {
+      "titulo": "Estación Fluvial y Río Paraná 2019",
+      "autor": "ElGuruCesar",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Estaci%C3%B3n_Fluvial_y_R%C3%ADo_Paran%C3%A1_2019.jpg"
+    },
+    "/provincias/santa-fe/hero.webp": {
+      "titulo": "Rosario National Flag Memorial View-20110510-RM-144139",
+      "autor": "Ermell",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Rosario_National_Flag_Memorial_View-20110510-RM-144139.jpg"
+    },
+    "/provincias/santa-fe/humedal-jaaukanigas.webp": {
+      "titulo": "Mazama Destinos en Jaaukanigás - observando monos carayá (Foto Claudio Bertonatti)",
+      "autor": "Claudio Bertonatti",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Mazama_Destinos_en_Jaaukanig%C3%A1s_-_observando_monos_caray%C3%A1_(Foto_Claudio_Bertonatti).jpg"
+    },
+    "/provincias/santa-fe/monumento-a-la-bandera.webp": {
+      "titulo": "Monumento a la Bandera (Rosario), donde Belgrano izó la bandera argentina por primera vez (Rosario)",
+      "autor": "Ulises Icardi",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Monumento_a_la_Bandera_(Rosario),_donde_Belgrano_iz%C3%B3_la_bandera_argentina_por_primera_vez_(Rosario).jpg"
+    },
+    "/provincias/santa-fe/ruinas-de-santa-fe-la-vieja.webp": {
+      "titulo": "Restos de los conquistadores y de los primeros colonos de Cayastá",
+      "autor": "Niquito otiuqiN",
+      "licencia": "CC BY-SA 3.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Restos_de_los_conquistadores_y_de_los_primeros_colonos_de_Cayast%C3%A1.jpg"
+    },
+    "/provincias/santa-fe/santa-fe-capital.webp": {
+      "titulo": "Puente colgante Santa Fe 1 atardecer",
+      "autor": "TitiNicola",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Puente_colgante_Santa_Fe_1_atardecer.jpg"
+    },
+    "/provincias/santiago-del-estero/embalse-de-rio-hondo.webp": {
+      "titulo": "Panorámica del embalse de Río Hondo",
+      "autor": "Pertile",
+      "licencia": "CC BY-SA 3.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Panor%C3%A1mica_del_embalse_de_R%C3%ADo_Hondo.JPG",
+      "cambios": "Recortada"
+    },
+    "/provincias/santiago-del-estero/santiago-capital.webp": {
+      "titulo": "Complejo Cultural de Santiago del Estero",
+      "autor": "Dario Alpern",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Complejo_Cultural_de_Santiago_del_Estero.jpg"
+    },
+    "/provincias/santiago-del-estero/sierra-de-guasayan.webp": {
+      "titulo": "Sierra de Guasayán",
+      "autor": "Marcelo",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Sierra_de_Guasay%C3%A1n.jpg"
+    },
+    "/provincias/santiago-del-estero/termas-de-rio-hondo.webp": {
+      "titulo": "Dique frontal de Río Hondo desde el sur 2",
+      "autor": "Dario Alpern",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Dique_frontal_de_R%C3%ADo_Hondo_desde_el_sur_2.jpg"
+    },
+    "/provincias/santiago-del-estero/villa-ojo-de-agua-y-sumampa.webp": {
+      "titulo": "Iglesia de Sumampa Viejo, Santiago del Estero,Argentina - panoramio",
+      "autor": "rodoluca",
+      "licencia": "CC BY-SA 3.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Iglesia_de_Sumampa_Viejo,_Santiago_del_Estero,Argentina_-_panoramio.jpg"
+    },
+    "/provincias/tierra-del-fuego/canal-beagle.webp": {
+      "titulo": "Faro Les Éclaireurs (5524759191)",
+      "autor": "Liam Quinn from Canada",
+      "licencia": "CC BY-SA 2.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Faro_Les_%C3%89claireurs_(5524759191).jpg"
+    },
+    "/provincias/tierra-del-fuego/estancia-harberton.webp": {
+      "titulo": "Estancia Harberton 2026-02-28 (06)",
+      "autor": "Mauricio V. Genta",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Estancia_Harberton_2026-02-28_(06).jpg"
+    },
+    "/provincias/tierra-del-fuego/hero.webp": {
+      "titulo": "Ushuaia aerial panorama",
+      "autor": "Deensel",
+      "licencia": "CC BY 2.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by/2.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Ushuaia_aerial_panorama.jpg"
+    },
+    "/provincias/tierra-del-fuego/lagos-escondido-y-fagnano.webp": {
+      "titulo": "Lago Escondido Ushuaia",
+      "autor": "Zajenf",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Lago_Escondido_Ushuaia.JPG"
+    },
+    "/provincias/tierra-del-fuego/parque-nacional-tierra-del-fuego.webp": {
+      "titulo": "Bahia Ensenada Tierra del Fuego",
+      "autor": "Zuarin",
+      "licencia": "CC BY 3.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by/3.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Bahia_Ensenada_Tierra_del_Fuego.JPG"
+    },
+    "/provincias/tierra-del-fuego/tren-del-fin-del-mundo.webp": {
+      "titulo": "Tren del Fin del Mundo",
+      "autor": "MIKEMDQ",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Tren_del_Fin_del_Mundo.jpg"
+    },
+    "/provincias/tucuman/amaicha-del-valle.webp": {
+      "titulo": "Museo Pachamama",
+      "autor": "Alicia Nijdam",
+      "licencia": "CC BY 2.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by/2.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Museo_Pachamama.jpg"
+    },
+    "/provincias/tucuman/casa-historica.webp": {
+      "titulo": "Fachada custodiada por el 10mo Regimiento de Infantería (C.H.I)",
+      "autor": "Javier Vázquez - Área de comunicación",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Fachada_custodiada_por_el_10mo_Regimiento_de_Infanter%C3%ADa_(C.H.I).jpg"
+    },
+    "/provincias/tucuman/cerro-san-javier.webp": {
+      "titulo": "Cerro San Javier - Cristo Bendicente",
+      "autor": "Acevalgar",
+      "licencia": "CC BY-SA 3.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Cerro_San_Javier_-_Cristo_Bendicente.jpg"
+    },
+    "/provincias/tucuman/hero.webp": {
+      "titulo": "Tafi del Valle - postal",
+      "autor": "TitiNicola",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Tafi_del_Valle_-_postal.jpg"
+    },
+    "/provincias/tucuman/ruinas-de-quilmes.webp": {
+      "titulo": "Ruinas de Quilmes",
+      "autor": "Cayuqueo",
+      "licencia": "CC BY 3.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by/3.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Ruinas_de_Quilmes.jpg"
+    },
+    "/provincias/tucuman/tafi-del-valle.webp": {
+      "titulo": "Tranquera - Tafi del Valle",
+      "autor": "TitiNicola",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Tranquera_-_Tafi_del_Valle.jpg"
+    }
+  }
+}

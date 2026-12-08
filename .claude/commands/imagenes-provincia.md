@@ -69,10 +69,26 @@ Objetivo de peso: hero < 350 KB, lugares < 200 KB; si se pasa, bajá la calidad 
 ## 4. Verificar y reportar
 
 1. Confirmá que cada archivo del JSON exista en `public/provincias/<slug>/` y pese > 0.
-2. Borrá los temporales.
-3. Reportá una tabla: archivo · lugar · fuente (URL de la página, no solo del archivo) · autor/licencia · tamaño final.
-4. Si alguna imagen no se consiguió con buena calidad, decilo en vez de poner una cualquiera.
-5. Sugerí revisar en `npm run dev` → `/provincia/<slug>`. No hagas commit salvo que te lo pidan.
+2. **Registrá el crédito** de cada imagen nueva en `src/data/creditos.json`, dentro de `imagenes`,
+   con la ruta del JSON como clave (si reemplazás una imagen, reemplazá también su crédito;
+   si borrás una, borrá su entrada). Formato:
+   ```json
+   "/provincias/<slug>/<archivo>.webp": {
+     "titulo": "File:Nombre en Commons.jpg",
+     "autor": "Nombre del autor (sin HTML)",
+     "licencia": "CC BY-SA 4.0",
+     "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "fuente": "https://commons.wikimedia.org/wiki/File:...",
+     "cambios": "Recortada"
+   }
+   ```
+   `cambios` va solo si hiciste algo más que redimensionar y convertir a WebP (eso ya lo aclara
+   la página `/creditos`). Para Unsplash/Pexels: `licencia` = "Licencia Unsplash" / "Licencia Pexels".
+   No uses imágenes sin autor ni licencia claros.
+3. Borrá los temporales.
+4. Reportá una tabla: archivo · lugar · fuente (URL de la página, no solo del archivo) · autor/licencia · tamaño final.
+5. Si alguna imagen no se consiguió con buena calidad, decilo en vez de poner una cualquiera.
+6. Sugerí revisar en `npm run dev` → `/provincia/<slug>` y `/creditos#<slug>`. No hagas commit salvo que te lo pidan.
 
 ## 5. Cambiar sitio turístico
 

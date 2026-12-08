@@ -1,5 +1,6 @@
 // src/components/ProvinciaLanding.jsx
 import ProvinciaNav from "./ProvinciaNav.jsx";
+import Footer from "./Footer.jsx";
 import "./ProvinciaLanding.css";
 
 const MESES = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
@@ -223,13 +224,8 @@ function ProvinciaLanding({ provincia, asistente }) {
         </div>
       </section>
 
-      {/* PIE */}
-      <footer className="prov-pie">
-        <div className="prov-wrap prov-pie-contenido">
-          <p>Vueltita Matera, guía de turismo argentino.</p>
-          <a href="/">Ver otras provincias</a>
-        </div>
-      </footer>
+      {/* PIE: el mismo del sitio, con los colores de la noche de la provincia */}
+      <Footer />
     </main>
   );
 }

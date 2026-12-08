@@ -653,29 +653,8 @@
 }
 
 /* ---------- Pie (la noche) ---------- */
-.prov-pie {
-  background: var(--prov-noche);
-  color: rgba(255, 255, 255, 0.75);
-  font-size: 1rem;
-}
-
-.prov-pie-contenido {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.75rem 2rem;
-  padding-block: 2rem 2.5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-.prov-pie p {
-  margin: 0;
-}
-
-.prov-pie a {
-  color: var(--prov-yerba);
-}
-
-.prov-pie a:focus-visible {
-  outline-color: var(--prov-yerba);
+/* El pie es el Footer del sitio; acá solo le pasamos los colores de la provincia */
+.prov .pie {
+  --pie-fondo: var(--prov-noche);
+  --pie-acento: var(--prov-yerba);
 }

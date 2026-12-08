@@ -80,10 +80,10 @@
       "color": "#8c3b4a"
     },
     {
-      "nombre": "Parque Nacional Copo",
-      "zona": "Noreste",
-      "descripcion": "Bosque chaqueño con quebrachos, osos hormigueros y tatú carreta.",
-      "imagen": "/provincias/santiago-del-estero/parque-nacional-copo.webp",
+      "nombre": "Sierra de Guasayán",
+      "zona": "Oeste, límite con Catamarca",
+      "descripcion": "Sierras bajas cubiertas de monte, caminos con curvas y pueblos tranquilos como Villa La Punta.",
+      "imagen": "/provincias/santiago-del-estero/sierra-de-guasayan.webp",
       "color": "#4f7a4a"
     },
     {
@@ -94,10 +94,10 @@
       "color": "#e3a53b"
     },
     {
-      "nombre": "Dique Los Quiroga",
-      "zona": "Cerca de la capital",
-      "descripcion": "Lugar de paseo y pesca a orillas del río Dulce.",
-      "imagen": "/provincias/santiago-del-estero/dique-los-quiroga.webp",
+      "nombre": "Embalse de Río Hondo",
+      "zona": "Junto a Termas de Río Hondo",
+      "descripcion": "Un lago enorme sobre el río Dulce para pescar pejerreyes y hacer deportes náuticos.",
+      "imagen": "/provincias/santiago-del-estero/embalse-de-rio-hondo.webp",
       "color": "#23305e"
     }
   ],
