@@ -43,6 +43,70 @@
   outline: none;
 }
 
+/* ---------- Extras: ampliación de CABA, Malvinas y Antártida ---------- */
+.mapa-caba-aro {
+  fill: transparent;
+  stroke: var(--vm-naranja);
+  stroke-width: 1.5px;
+  cursor: pointer;
+}
+
+.mapa-caba-linea {
+  stroke: var(--vm-cafe);
+  stroke-width: 1px;
+  stroke-dasharray: 2 2;
+  stroke-opacity: 0.6;
+}
+
+/* Recuadros (CABA y Antártida): blancos para separarlos del océano */
+.mapa-recuadro {
+  fill: #fff;
+  stroke: var(--vm-crema-2);
+  stroke-width: 1px;
+  cursor: pointer;
+  transition: stroke 0.2s ease;
+}
+
+/* Límite del sector antártico: meridianos 25° O y 74° O y paralelo 60° S */
+.mapa-sector {
+  fill: none;
+  stroke: var(--vm-cafe);
+  stroke-width: 1px;
+  stroke-dasharray: 3 2;
+  stroke-opacity: 0.7;
+}
+
+.mapa-svg .mapa-sin-borde,
+.mapa-svg .mapa-prov:hover .mapa-sin-borde,
+.mapa-svg .mapa-prov.activa .mapa-sin-borde {
+  stroke: none;
+}
+
+.mapa-etiqueta {
+  font-family: var(--vm-display);
+  font-size: 11px;
+  font-weight: 700;
+  fill: var(--vm-cafe);
+  cursor: pointer;
+  transition: fill 0.2s ease;
+}
+
+.mapa-etiqueta-chica {
+  font-size: 10px;
+}
+
+.mapa-svg .mapa-prov:hover .mapa-recuadro,
+.mapa-svg .mapa-prov.activa .mapa-recuadro,
+.mapa-svg .mapa-prov:focus-visible .mapa-recuadro {
+  stroke: var(--vm-naranja);
+}
+
+.mapa-svg .mapa-prov:hover .mapa-etiqueta,
+.mapa-svg .mapa-prov.activa .mapa-etiqueta,
+.mapa-svg .mapa-prov:focus-visible .mapa-etiqueta {
+  fill: var(--vm-tierra-texto);
+}
+
 .tarjeta-mapa {
   padding: clamp(1.5rem, 3vw, 2.25rem);
   background: #fff;
@@ -105,6 +169,44 @@
   cursor: pointer;
 }
 
+.tarjeta-mapa {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* El mapa no se desvanece entero: cada provincia entra de norte a sur */
+  .mapa-contenedor[data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .mapa-contenedor .mapa-prov path {
+    opacity: 0;
+    transform: translateY(-14px);
+    transform-box: fill-box;
+    transition:
+      fill 0.2s ease,
+      opacity 0.5s ease-out var(--delay, 0ms),
+      transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms);
+  }
+
+  .mapa-contenedor[data-shown] .mapa-prov path {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Al cambiar de provincia, el texto de la tarjeta entra suave */
+  .tarjeta-cambio {
+    animation: tarjeta-entra 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@keyframes tarjeta-entra {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
 @media (max-width: 820px) {
   .mapa-grilla {
     grid-template-columns: 1fr;
@@ -141,6 +243,17 @@
   .mapa-contenedor[data-shown] .mapa-prov path {
     opacity: 1;
     transform: none;
+  }
+
+  /* Recuadros, líneas y etiquetas aparecen cuando ya cayó su zona del mapa
+     (los paths de tierra caen solos con la regla de arriba) */
+  .mapa-contenedor .mapa-extra > :not(g, path) {
+    opacity: 0;
+    transition: opacity 0.5s ease-out calc(var(--delay, 0ms) + 300ms);
+  }
+
+  .mapa-contenedor[data-shown] .mapa-extra > :not(g, path) {
+    opacity: 1;
   }
 
   /* Al cambiar de provincia, el texto de la tarjeta entra suave */

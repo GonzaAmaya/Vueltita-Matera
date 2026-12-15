@@ -66,6 +66,15 @@ npx -y sharp-cli -i "<tmp>/<lugar>.jpg" -o "public/provincias/<slug>/<lugar>.web
 (No agrandes imágenes más chicas que el ancho objetivo: en ese caso omití `resize`.)
 Objetivo de peso: hero < 350 KB, lugares < 200 KB; si se pasa, bajá la calidad a 70.
 
+Si cambió el hero, regenerá también la vista previa para compartir (Open Graph, 1200×630 en JPG:
+WhatsApp no siempre muestra WebP). Sin ella el build usa el hero, que se ve peor:
+
+```bash
+npx -y sharp-cli -i "public/provincias/<slug>/hero.webp" -o "public/og/<slug>.jpg" -f jpeg -q 72 --mozjpeg resize 1200 630 --fit cover
+```
+
+Miralá: si el recorte centrado corta lo importante, probá `--position north|south|east|west`.
+
 ## 4. Verificar y reportar
 
 1. Confirmá que cada archivo del JSON exista en `public/provincias/<slug>/` y pese > 0.

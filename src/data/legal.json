@@ -1,0 +1,191 @@
+{
+  "actualizado": "2026-12-14",
+  "responsable": "Vueltita Matera",
+  "contacto": "",
+  "proveedorIA": "Google (Gemini API)",
+  "privacidad": {
+    "slug": "privacidad",
+    "eyebrow": "Legal",
+    "titulo": "Política de privacidad",
+    "descripcion": "Qué datos trata Vueltita Matera: no hay registro, cookies propias ni analítica, y las conversaciones con el asistente no se guardan.",
+    "resumen": [
+      "No te pedimos que te registres ni que nos des datos personales.",
+      "No usamos cookies propias ni herramientas de analítica o publicidad.",
+      "No guardamos tus conversaciones con el asistente: viven en tu navegador y se borran al recargar la página.",
+      "Lo que le escribís al asistente lo procesa un proveedor de inteligencia artificial para poder responderte."
+    ],
+    "secciones": [
+      {
+        "id": "asistente",
+        "titulo": "El asistente de viaje",
+        "parrafos": [
+          "Cuando le escribís a Mateito, tu mensaje y la conversación hasta ese momento se envían a nuestro servidor, que los reenvía a {proveedorIA} para generar la respuesta. También le indicamos en qué página del sitio estás (por ejemplo, la provincia que estás mirando).",
+          "No guardamos esas conversaciones en ninguna base de datos. Además, configuramos el servicio para que la conversación no quede guardada como historial del lado del proveedor. Aun así, el proveedor puede conservar registros por un tiempo limitado para detectar abusos, según sus propios términos.",
+          "Si el servicio de inteligencia artificial se usa en su modalidad gratuita, el proveedor puede usar el contenido para mejorar sus productos, y ese contenido puede ser revisado por personas. Por eso te pedimos que no escribas datos personales en el chat."
+        ],
+        "enlaces": [
+          {
+            "texto": "Política de privacidad de Google",
+            "url": "https://policies.google.com/privacy"
+          },
+          {
+            "texto": "Términos adicionales de la API de Gemini",
+            "url": "https://ai.google.dev/gemini-api/terms"
+          }
+        ]
+      },
+      {
+        "id": "no-compartas",
+        "titulo": "Qué no conviene escribir en el chat",
+        "parrafos": [
+          "El asistente solo necesita saber cosas como cuántos días tenés, en qué época viajás o qué te gusta. No hace falta, y te pedimos que no lo hagas, compartir:"
+        ],
+        "lista": [
+          "Tu nombre completo, documento, dirección, teléfono o correo.",
+          "Datos de tarjetas, cuentas bancarias o contraseñas.",
+          "Información de salud u otros datos sensibles, tuyos o de otras personas."
+        ]
+      },
+      {
+        "id": "datos-tecnicos",
+        "titulo": "Datos técnicos",
+        "parrafos": [
+          "Como cualquier sitio web, el servicio que lo aloja recibe datos técnicos de cada visita, como la dirección IP, el navegador y la página pedida. Se usan para que el sitio funcione y para protegerlo de abusos, y pueden quedar en registros del alojamiento durante un tiempo limitado.",
+          "Si el asistente falla, podemos guardar registros técnicos del error para poder resolverlo."
+        ]
+      },
+      {
+        "id": "terceros",
+        "titulo": "Servicios de terceros",
+        "parrafos": [
+          "Algunas partes del sitio se cargan desde servicios externos. Al usarlos, tu navegador se conecta directamente con ellos, que tienen sus propias políticas de privacidad:"
+        ],
+        "lista": [
+          "Google Fonts, para las tipografías del sitio.",
+          "Google Maps, en el mapa de \"Cómo moverse\" de cada provincia. Google puede usar cookies propias en ese mapa.",
+          "Los enlaces a otros sitios (por ejemplo, Wikimedia Commons en los créditos) se rigen por las políticas de esos sitios."
+        ]
+      },
+      {
+        "id": "menores",
+        "titulo": "Menores de edad",
+        "parrafos": [
+          "El sitio es de acceso libre y no está pensado para recolectar datos de nadie. Si sos menor de edad, usá el asistente con el acompañamiento de una persona adulta."
+        ]
+      },
+      {
+        "id": "derechos",
+        "titulo": "Tus derechos",
+        "parrafos": [
+          "En la Argentina, la Ley 25.326 de Protección de los Datos Personales te da derecho a acceder, rectificar y pedir que se supriman tus datos. Como no guardamos conversaciones ni pedimos registro, en general no vamos a tener datos tuyos, pero podés hacernos cualquier consulta en {contacto}.",
+          "El titular de los datos personales tiene la facultad de ejercer el derecho de acceso a los mismos en forma gratuita a intervalos no inferiores a seis meses, salvo que se acredite un interés legítimo al efecto conforme lo establecido en el artículo 14, inciso 3 de la Ley N° 25.326. La Agencia de Acceso a la Información Pública, en su carácter de Órgano de Control de la Ley N° 25.326, tiene la atribución de atender las denuncias y reclamos que interpongan quienes resulten afectados en sus derechos por incumplimiento de las normas vigentes en materia de protección de datos personales."
+        ],
+        "enlaces": [
+          {
+            "texto": "Agencia de Acceso a la Información Pública",
+            "url": "https://www.argentina.gob.ar/aaip"
+          }
+        ]
+      },
+      {
+        "id": "cambios",
+        "titulo": "Cambios en esta política",
+        "parrafos": [
+          "Si cambiamos cómo funciona el sitio (por ejemplo, si sumamos analítica o cambiamos de proveedor de inteligencia artificial), vamos a actualizar esta página y la fecha de arriba."
+        ]
+      }
+    ]
+  },
+  "terminos": {
+    "slug": "terminos",
+    "eyebrow": "Legal",
+    "titulo": "Términos de uso",
+    "descripcion": "Condiciones para usar Vueltita Matera y su asistente de viaje: información orientativa, uso responsable de la inteligencia artificial y derechos sobre los contenidos.",
+    "resumen": [
+      "Vueltita Matera es una guía de turismo gratuita e informativa: no vendemos viajes ni hacemos reservas.",
+      "La información es orientativa. Confirmá precios, horarios, rutas y requisitos con fuentes oficiales antes de viajar.",
+      "El asistente usa inteligencia artificial y puede equivocarse."
+    ],
+    "secciones": [
+      {
+        "id": "servicio",
+        "titulo": "Qué es Vueltita Matera",
+        "parrafos": [
+          "Es un sitio con información para planear viajes por la Argentina: historia, lugares, comidas, épocas para viajar y un asistente que responde consultas. Usarlo es gratis y no requiere registro. Al usar el sitio aceptás estos términos."
+        ]
+      },
+      {
+        "id": "informacion",
+        "titulo": "Información orientativa",
+        "parrafos": [
+          "Hacemos lo posible para que el contenido sea correcto, pero puede tener errores o quedar desactualizado: los precios, horarios, rutas, servicios, fechas de fiestas y condiciones del clima cambian. Antes de viajar, confirmá todo con fuentes oficiales, como los organismos de turismo de cada provincia, Parques Nacionales o las empresas de transporte.",
+          "No vendemos productos ni servicios turísticos, no hacemos reservas y no tenemos relación comercial con los lugares que mencionamos."
+        ]
+      },
+      {
+        "id": "asistente",
+        "titulo": "El asistente con inteligencia artificial",
+        "parrafos": [
+          "Las respuestas del asistente se generan automáticamente con inteligencia artificial. Pueden ser incompletas, inexactas o estar desactualizadas, aunque suenen seguras. No reemplazan el consejo de profesionales: para temas de salud (como la altura o las vacunas), requisitos migratorios o seguridad, consultá a quien corresponda.",
+          "El asistente está pensado solo para planear viajes por la Argentina. Al usarlo, te comprometés a:"
+        ],
+        "lista": [
+          "No usarlo para fines ilegales ni para generar contenido que dañe a otras personas.",
+          "No intentar vulnerarlo, saltear sus reglas ni sobrecargar el servicio con consultas automáticas.",
+          "No escribir datos personales tuyos ni de terceros (ver la política de privacidad)."
+        ],
+        "parrafosFinales": [
+          "Podemos limitar o suspender el asistente en cualquier momento, por ejemplo si detectamos un uso abusivo."
+        ],
+        "enlaces": [
+          {
+            "texto": "Política de privacidad",
+            "url": "/privacidad"
+          }
+        ]
+      },
+      {
+        "id": "responsabilidad",
+        "titulo": "Responsabilidad",
+        "parrafos": [
+          "Las decisiones de viaje son tuyas. En la medida en que lo permita la ley aplicable, Vueltita Matera no se hace responsable por daños o pérdidas que resulten de usar la información del sitio o las respuestas del asistente, ni por los servicios que contrates con terceros."
+        ]
+      },
+      {
+        "id": "contenidos",
+        "titulo": "Contenidos y propiedad intelectual",
+        "parrafos": [
+          "Los textos, el diseño y la marca de Vueltita Matera son de sus autores. Las fotos son de terceros y se usan bajo las licencias indicadas en la página de créditos, que también detalla las fuentes de los mapas.",
+          "Podés compartir los enlaces del sitio libremente. Para reproducir los contenidos, escribinos a {contacto}."
+        ],
+        "enlaces": [
+          {
+            "texto": "Créditos de imágenes",
+            "url": "/creditos"
+          }
+        ]
+      },
+      {
+        "id": "enlaces",
+        "titulo": "Enlaces a otros sitios",
+        "parrafos": [
+          "El sitio incluye enlaces y servicios de terceros, como Google Maps o Wikimedia Commons. No controlamos esos sitios ni respondemos por su contenido o sus políticas."
+        ]
+      },
+      {
+        "id": "cambios",
+        "titulo": "Cambios y disponibilidad",
+        "parrafos": [
+          "Podemos modificar el sitio, el asistente o estos términos. Cuando cambien, vamos a actualizar esta página y la fecha de arriba. El sitio puede no estar disponible en algunos momentos, por mantenimiento o por fallas de los servicios que usa."
+        ]
+      },
+      {
+        "id": "ley",
+        "titulo": "Ley aplicable y contacto",
+        "parrafos": [
+          "Estos términos se rigen por las leyes de la República Argentina. Para cualquier consulta, escribinos a {contacto}."
+        ]
+      }
+    ]
+  }
+}

@@ -45,10 +45,13 @@ function ProvinciaLanding({ provincia, asistente }) {
         className="prov-hero"
         style={{ "--hero-img": `url(${hero})` }}
       >
+        <div className="prov-hero-foto" aria-hidden="true" />
         <div className="prov-wrap prov-hero-contenido">
-          <h1 className="prov-hero-titulo">{nombre}</h1>
-          <p className="prov-hero-lema">{lema}</p>
-          <div className="prov-hero-acciones">
+          <h1 className="prov-hero-titulo prov-entra">{nombre}</h1>
+          <p className="prov-hero-lema prov-entra" style={{ "--i": 1 }}>
+            {lema}
+          </p>
+          <div className="prov-hero-acciones prov-entra" style={{ "--i": 2 }}>
             <a href="#lugares" className="prov-btn prov-btn-principal">
               Ver qué hacer
             </a>
@@ -59,8 +62,8 @@ function ProvinciaLanding({ provincia, asistente }) {
 
           {/* DATOS RÁPIDOS */}
           <dl className="prov-datos-lista" aria-label={`Datos de ${nombre}`}>
-            {datos.map((d) => (
-              <div key={d.etiqueta} className="prov-dato">
+            {datos.map((d, i) => (
+              <div key={d.etiqueta} className="prov-dato prov-entra" style={{ "--i": i + 3 }}>
                 <dt>{d.etiqueta}</dt>
                 <dd>{d.valor}</dd>
               </div>
@@ -75,13 +78,13 @@ function ProvinciaLanding({ provincia, asistente }) {
         {/* HISTORIA */}
         <section id="historia" className="prov-seccion prov-historia">
           <div className="prov-wrap prov-historia-grilla">
-            <div className="prov-historia-intro">
+            <div className="prov-historia-intro" data-reveal>
               <h2>{historia.titulo}</h2>
               <p>{historia.intro}</p>
             </div>
             <ol className="prov-hitos">
               {historia.hitos.map((h) => (
-                <li key={h.fecha} className="prov-hito">
+                <li key={h.fecha} className="prov-hito" data-reveal>
                   <span className="prov-hito-fecha">{h.fecha}</span>
                   <h3>{h.titulo}</h3>
                   <p>{h.texto}</p>
@@ -94,15 +97,16 @@ function ProvinciaLanding({ provincia, asistente }) {
         {/* LUGARES */}
         <section id="lugares" className="prov-seccion prov-lugares-seccion">
           <div className="prov-wrap">
-            <div className="prov-cabecera">
+            <div className="prov-cabecera" data-reveal>
               <h2>Qué hacer en {nombre}</h2>
             </div>
             <div className="prov-lugares">
-              {lugares.map((l) => (
+              {lugares.map((l, i) => (
                 <article
                   key={l.nombre}
                   className="prov-lugar"
-                  style={{ "--img": `url(${l.imagen})`, "--fallback": l.color }}
+                  data-reveal
+                  style={{ "--img": `url(${l.imagen})`, "--fallback": l.color, "--d": i % 3 }}
                 >
                   <div className="prov-lugar-texto">
                     <p className="prov-lugar-zona">{l.zona}</p>
@@ -118,13 +122,13 @@ function ProvinciaLanding({ provincia, asistente }) {
         {/* SABORES */}
         <section id="sabores" className="prov-seccion prov-sabores">
           <div className="prov-wrap">
-            <div className="prov-cabecera">
+            <div className="prov-cabecera" data-reveal>
               <h2>{sabores.titulo}</h2>
               <p>{sabores.intro}</p>
             </div>
             <ul className="prov-sabores-lista">
-              {sabores.items.map((s) => (
-                <li key={s.nombre} className="prov-sabor">
+              {sabores.items.map((s, i) => (
+                <li key={s.nombre} className="prov-sabor" data-reveal style={{ "--d": i % 2 }}>
                   <h3>{s.nombre}</h3>
                   <p>{s.texto}</p>
                 </li>
@@ -136,18 +140,20 @@ function ProvinciaLanding({ provincia, asistente }) {
         {/* CUÁNDO IR */}
         <section id="cuando" className="prov-seccion prov-cuando">
           <div className="prov-wrap">
-            <div className="prov-cabecera">
+            <div className="prov-cabecera" data-reveal>
               <h2>{cuando.titulo}</h2>
             </div>
             <div className="prov-epocas">
-              {cuando.epocas.map((e) => (
-                <div key={e.nombre} className="prov-epoca">
+              {cuando.epocas.map((e, i) => (
+                <div key={e.nombre} className="prov-epoca" data-reveal style={{ "--d": i }}>
                   <h3>{e.nombre}</h3>
                   <p>{e.texto}</p>
                 </div>
               ))}
             </div>
-            <p className="prov-consejo">{cuando.consejo}</p>
+            <p className="prov-consejo" data-reveal>
+              {cuando.consejo}
+            </p>
           </div>
         </section>
 
@@ -155,7 +161,7 @@ function ProvinciaLanding({ provincia, asistente }) {
         {eventos?.length > 0 && (
           <section id="eventos" className="prov-seccion prov-eventos">
             <div className="prov-wrap">
-              <div className="prov-cabecera">
+              <div className="prov-cabecera" data-reveal>
                 <h2>Fiestas y eventos</h2>
                 <p>
                   Lo que se celebra en {nombre} a lo largo del año. Las fechas
@@ -163,8 +169,8 @@ function ProvinciaLanding({ provincia, asistente }) {
                 </p>
               </div>
               <ol className="prov-eventos-lista">
-                {eventos.map((e) => (
-                  <li key={e.nombre} className="prov-evento">
+                {eventos.map((e, i) => (
+                  <li key={e.nombre} className="prov-evento" data-reveal style={{ "--d": i % 2 }}>
                     <span className="prov-evento-mes" aria-hidden="true">
                       {MESES[e.mes - 1]}
                     </span>
@@ -185,10 +191,11 @@ function ProvinciaLanding({ provincia, asistente }) {
         {/* MAPA */}
         <section id="mapa" className="prov-seccion prov-mapa">
           <div className="prov-wrap">
-            <div className="prov-cabecera">
+            <div className="prov-cabecera" data-reveal>
               <h2>Cómo moverse</h2>
             </div>
             <iframe
+              data-reveal
               className="prov-mapa-marco"
               title={`Mapa de ${nombre}`}
               loading="lazy"
@@ -198,8 +205,8 @@ function ProvinciaLanding({ provincia, asistente }) {
               )}&output=embed`}
             />
             <ul className="prov-rutas">
-              {mapa.rutas.map((r) => (
-                <li key={r.nombre}>
+              {mapa.rutas.map((r, i) => (
+                <li key={r.nombre} data-reveal style={{ "--d": i }}>
                   <strong>{r.nombre}</strong>
                   <span>{r.texto}</span>
                 </li>
@@ -213,11 +220,11 @@ function ProvinciaLanding({ provincia, asistente }) {
       {/* ASISTENTE */}
       <section id="asistente" className="prov-seccion prov-asistente">
         <div className="prov-wrap prov-asistente-grilla">
-          <div>
+          <div data-reveal>
             <h2>{provincia.asistente.titulo}</h2>
             <p>{provincia.asistente.texto}</p>
           </div>
-          <div className="prov-asistente-slot">
+          <div className="prov-asistente-slot" data-reveal style={{ "--d": 1 }}>
             {/* Pasá tu componente de asistente con la prop "asistente" */}
             {asistente ?? <p>Acá va el asistente de viaje.</p>}
           </div>

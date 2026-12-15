@@ -51,6 +51,12 @@ function Footer() {
                 )}
               </li>
             ))}
+            <li>
+              <Link to="/malvinas">Islas Malvinas</Link>
+            </li>
+            <li>
+              <Link to="/antartida">Antártida Argentina</Link>
+            </li>
           </ul>
         </nav>
 
@@ -69,9 +75,17 @@ function Footer() {
           © {anio} Vueltita Matera. Todos los derechos reservados.
         </p>
         <p>Hecho en Argentina 🧉</p>
-        <Link to={slugProvincia ? `/creditos#${slugProvincia}` : "/creditos"} className="pie-creditos">
-          Créditos de imágenes
-        </Link>
+        <nav className="pie-enlaces" aria-label="Información del sitio">
+          <Link to={slugProvincia ? `/creditos#${slugProvincia}` : "/creditos"} className="pie-creditos">
+            Créditos
+          </Link>
+          <Link to="/privacidad" className="pie-creditos">
+            Privacidad
+          </Link>
+          <Link to="/terminos" className="pie-creditos">
+            Términos
+          </Link>
+        </nav>
         <button type="button" className="pie-arriba" onClick={volverArriba}>
           Volver arriba <span aria-hidden="true">↑</span>
         </button>

@@ -1,0 +1,201 @@
+/* Páginas legales: misma cabecera oscura que créditos (el navbar es blanco y
+   transparente) y un cuerpo de lectura cómoda, con índice fijo en escritorio. */
+.legal {
+  background: var(--vm-crema);
+}
+
+.legal-cabecera {
+  padding: calc(var(--vm-nav-alto) + clamp(2.5rem, 6vw, 4.5rem)) 0 clamp(2.5rem, 6vw, 4rem);
+  background: var(--vm-tinta);
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.legal-cabecera .vm-titulo {
+  color: #fff;
+}
+
+.legal-cabecera .vm-eyebrow {
+  color: var(--vm-naranja);
+}
+
+.legal-fecha {
+  margin-top: 1rem;
+  font-size: 1rem;
+}
+
+.legal-cuerpo {
+  padding-block: clamp(2.5rem, 6vw, 4rem) clamp(4rem, 8vw, 6rem);
+}
+
+/* ---------- Resumen ---------- */
+.legal-resumen {
+  max-width: 820px;
+  padding: clamp(1.5rem, 4vw, 2.25rem);
+  background: #fff;
+  border: 1px solid rgba(74, 56, 38, 0.12);
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(74, 56, 38, 0.06);
+}
+
+.legal-resumen h2 {
+  margin-bottom: 1rem;
+  font-family: var(--vm-display);
+  font-size: 1.35rem;
+}
+
+.legal-resumen ul {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legal-resumen li {
+  position: relative;
+  padding-left: 2rem;
+  font-size: 1.08rem;
+  line-height: 1.55;
+}
+
+/* Tilde dibujado con bordes, en el naranja del sitio */
+.legal-resumen li::before {
+  content: "";
+  position: absolute;
+  top: 0.3rem;
+  left: 0.35rem;
+  width: 0.5rem;
+  height: 0.9rem;
+  border: solid var(--vm-tierra-texto);
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+
+/* ---------- Índice + secciones ---------- */
+.legal-grilla {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+}
+
+.legal-indice-titulo {
+  margin-bottom: 0.6rem;
+  font-family: var(--vm-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--vm-tierra-texto);
+}
+
+.legal-indice ol {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.legal-indice a {
+  font-family: var(--vm-display);
+  font-size: 0.98rem;
+  color: var(--vm-cafe);
+  text-decoration: none;
+}
+
+.legal-indice a:hover {
+  color: var(--vm-tierra-texto);
+  text-decoration: underline;
+}
+
+.legal-secciones {
+  max-width: 70ch;
+}
+
+.legal-seccion {
+  padding-block: 1.75rem;
+  border-top: 1px solid rgba(74, 56, 38, 0.18);
+  scroll-margin-top: calc(var(--vm-nav-alto) + 1rem);
+}
+
+.legal-seccion:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.legal-seccion h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+  font-family: var(--vm-display);
+  font-size: clamp(1.35rem, 2.6vw, 1.7rem);
+  line-height: 1.2;
+}
+
+.legal-num {
+  font-size: 0.9rem;
+  color: var(--vm-tierra-texto);
+}
+
+.legal-seccion p,
+.legal-seccion li {
+  font-size: 1.08rem;
+  line-height: 1.7;
+  color: var(--vm-cafe);
+}
+
+.legal-seccion p + p,
+.legal-seccion ul + p {
+  margin-top: 0.9rem;
+}
+
+.legal-seccion ul {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0.75rem 0 0;
+  padding-left: 1.4rem;
+}
+
+.legal-seccion a,
+.legal-otra a {
+  color: var(--vm-tierra-texto);
+  text-underline-offset: 2px;
+}
+
+.legal-enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  margin-top: 1rem;
+  font-family: var(--vm-display);
+  font-size: 0.95rem !important;
+}
+
+.legal-otra {
+  margin-top: 1rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid rgba(74, 56, 38, 0.18);
+  font-family: var(--vm-display);
+  font-weight: 700;
+}
+
+/* Dato sin completar en legal.json: bien visible para que no se publique así */
+.legal-falta {
+  padding: 0 0.3em;
+  background: #ffe08a;
+  color: #5a3b00;
+  border-radius: 4px;
+}
+
+@media (min-width: 960px) {
+  .legal-grilla {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .legal-indice {
+    position: sticky;
+    top: calc(var(--vm-nav-alto) + 1.5rem);
+  }
+}

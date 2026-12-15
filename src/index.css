@@ -8,6 +8,7 @@
 
 :root {
   --vm-tierra: #d2691e;
+  --vm-tierra-texto: #9c4a16; /* tierra para texto sobre crema: contraste AA (5.2:1) */
   --vm-naranja: #ff6b35;
   --vm-naranja-osc: #e0531c;
   --vm-crema: #f5ead9;

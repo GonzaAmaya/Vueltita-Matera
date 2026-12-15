@@ -2,7 +2,7 @@
 
 Memoria del proyecto: decisiones tomadas, estado actual y pendientes.
 Actualizala cuando se tome una decisión que no se deduce del código.
-Última actualización: 2026-11-24.
+Última actualización: 2026-12-14.
 
 ## Estado actual
 
@@ -10,12 +10,19 @@ Actualizala cuando se tome una decisión que no se deduce del código.
   (commit `d80016d`, 2026-11-15).
 - Las landings de provincia tienen identidad visual propia vía `estilo`
   (silueta del hero, cielo, acento, paleta de estratos).
-- **No hay imágenes de provincias todavía**: `public/provincias/` no existe; todo se ve con los
-  degradés de respaldo. Solo existen `public/logo_*.webp` y `src/assets/img/hero.webp`.
+- Las 24 provincias tienen imágenes en `public/provincias/<slug>/` (hero + lugares), con sus
+  créditos en `src/data/creditos.json`. Santiago del Estero todavía usa degradé en 2 lugares
+  (punto 1 de `.claude/commands/work.md`).
+- **El sitio todavía no está publicado.** Ver "Checklist de publicación" más abajo.
 - El backend activo en el `.env` local es el de **Python + Gemini** (`npm run server:py`);
   el de Node + Claude existe pero no tiene `ANTHROPIC_API_KEY` configurada.
 
 ## Decisiones
+
+- **Malvinas y Antártida tienen páginas propias** (`/malvinas`, `/antartida`), con diseño distinto
+  al de las provincias: Malvinas es editorial e histórica (enfoque argentino, reclamo pacífico);
+  Antártida muestra el sector, las 6 bases y cómo se viaja desde Ushuaia. En el mapa del home son
+  enlaces aparte de Tierra del Fuego. Contenido en `src/data/especiales/`.
 
 - **Contenido en JSON, no en componentes.** Una provincia = un archivo. Permite editar contenido
   sin tocar código y que el asistente (Python) use el mismo JSON como contexto.
@@ -29,6 +36,15 @@ Actualizala cuando se tome una decisión que no se deduce del código.
 - **Navegación interna** (`#mapa`, `#historia`…) centra la sección con `irASeccion` en vez del salto nativo.
 - **React Compiler** activado: evitar `useMemo`/`useCallback` manuales salvo necesidad concreta.
 - Tipografías: Bricolage Grotesque (títulos, `--vm-display`) y Newsreader (texto, `--vm-texto`).
+- **SEO generado en el build** (`vite-plugins/seo.js`), no con SSR ni librerías: un `.html` por
+  provincia con sus etiquetas, más robots/sitemap/llms.txt. Mantiene el sitio como estático puro.
+- **Imágenes para compartir en JPG** (`public/og/`), no WebP: WhatsApp no siempre muestra WebP.
+  Se generan con `npx sharp-cli` y se commitean (instalar `sharp` como dependencia quedó descartado).
+- **URLs inexistentes → página 404** (`NoEncontrada`), no el home.
+- **Mapa bicontinental**: Malvinas (en la misma Mercator del mapa) y la Antártida Argentina (recuadro
+  en proyección polar, sector 25° O–74° O, con Georgias y Sandwich del Sur) son parte del `<a>` de
+  Tierra del Fuego: la provincia es "Tierra del Fuego, Antártida e Islas del Atlántico Sur".
+  Geometría de Natural Earth (dominio público) vía `scripts/generarMapaAustral.mjs`.
 
 ## Diferencias entre backends (a tener en cuenta)
 
@@ -38,11 +54,54 @@ Actualizala cuando se tome una decisión que no se deduce del código.
 - Node usa `claude-opus-5-5` con `effort: "low"` y fallback del lado del servidor ante rechazos.
 - Gemini usa `GEMINI_MODEL` (default `gemini-3.5-flash-lite`), `thinking_level: "minimal"`, 2048 tokens máx.
 
+## Checklist de publicación
+
+Cosas que solo se pueden hacer (o verificar) con el sitio en un dominio real.
+
+**Antes de publicar**
+
+- [ ] Elegir hosting y dominio.
+- [ ] Definir `SITIO_URL=https://<dominio>` en el entorno del build. Sin eso no hay `sitemap.xml`
+      ni canonical, y la imagen no aparece al compartir (el build lo avisa).
+- [ ] Configurar el hosting: `/provincia/<slug>` → `provincia/<slug>.html`; `/creditos`,
+      `/malvinas`, `/antartida`, `/privacidad` y `/terminos` → su `.html`; todo lo demás → `index.html` (SPA). Netlify, Cloudflare Pages y GitHub Pages
+      lo hacen solos; en Vercel, `cleanUrls: true` + rewrite a `index.html`.
+- [ ] Desplegar el asistente bajo el mismo dominio (`/api/chat`), con la API key solo en el
+      servidor y rate limiting real (ver comentario en `server/index.js`).
+- [ ] **Correo de contacto** para las páginas legales: completar `"contacto"` en
+      `src/data/legal.json`. Queda público, así que usar uno del sitio (ideal
+      `contacto@<dominio>` con reenvío, o una casilla gratuita aparte), no uno personal.
+      Mientras falte, las páginas muestran un recuadro amarillo y el build avisa.
+- [ ] Páginas legales (`/privacidad`, `/terminos`): revisar `proveedorIA` si se usa el backend
+      de Claude, y que las lea alguien con criterio legal. Si se suma analítica, cookies o se
+      guardan conversaciones, actualizar la política y la fecha `actualizado`.
+- [ ] Opcional: que el hosting devuelva un 404 real para rutas inexistentes. Hoy la 404 es solo
+      visual (status 200 + `noindex`).
+
+**Después de publicar**
+
+- [ ] Probar las vistas previas: mandar el link del home y de una provincia por WhatsApp, y pasarlos
+      por el Sharing Debugger de Facebook (también fuerza a refrescar la caché de la vista previa).
+- [ ] Google Search Console: verificar el dominio y enviar `https://<dominio>/sitemap.xml`.
+- [ ] Probar una provincia en la Prueba de resultados enriquecidos de Google (JSON-LD
+      `TouristDestination` + `BreadcrumbList`).
+- [ ] Abrir `/robots.txt`, `/sitemap.xml` y `/llms.txt` en el dominio y confirmar que no
+      devuelven el HTML del home.
+- [ ] Correr Lighthouse sobre la URL real, con Performance incluido (en local da SEO 100,
+      Accesibilidad 100, Buenas prácticas 100; Performance no se midió).
+
+**Mantenimiento**
+
+- Si cambia el hero de una provincia, regenerar `public/og/<slug>.jpg` (comando en la skill
+  `imagenes-provincia`). Si se cambia el hero del home, recortar a mano `public/og/inicio.jpg`
+  para que no quede el panel claro de la izquierda.
+
 ## Pendientes / ideas conocidas
 
+- Correo de contacto para `/privacidad` y `/terminos` (ver checklist de publicación).
 - Crear `.env.example` (el README lo menciona pero no está en el repo).
-  Variables: `ANTHROPIC_API_KEY` o `GEMINI_API_KEY`, opcional `GEMINI_MODEL`, `PORT`.
-- Cargar imágenes reales en `public/provincias/<slug>/` (hero + 5 lugares por provincia).
+  Variables: `ANTHROPIC_API_KEY` o `GEMINI_API_KEY`, opcional `GEMINI_MODEL`, `PORT`, `SITIO_URL`.
+- Punto 1 de `.claude/commands/work.md` (fotos de Santiago del Estero; los archivos ya existen, verificar).
 - Rate limiting real y despliegue del asistente detrás del mismo dominio (ver comentario en `server/index.js`).
 - Igualar el contexto de provincia en el backend de Node si se vuelve a usar Claude.
 - No hay tests ni CI.

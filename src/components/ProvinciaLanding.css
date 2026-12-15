@@ -304,14 +304,217 @@
   );
 }
 
-/* El único momento animado: al cargar, el paisaje se levanta y el título aparece */
+/* ---------- Animaciones ----------
+   Todo va dentro de prefers-reduced-motion: sin movimiento, la página se ve
+   completa y quieta. La aparición al scroll usa data-reveal (useReveal). */
+
+/* La foto del hero va en una capa propia (.prov-hero-foto) para poder moverla
+   sin mover el texto; hereda los mismos fondos del hero. */
+.prov-hero-foto {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: inherit;
+}
+
+.prov-hero-foto::before {
+  content: "";
+  position: absolute;
+  /* Más alta hacia arriba: margen para el paralaje sin que se vea el borde */
+  inset: -14% 0 0;
+  background: inherit;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Capas de los lugares: la foto en un pseudo-elemento para hacer zoom */
+.prov-lugar {
+  position: relative;
+  isolation: isolate;
+}
+
+.prov-lugar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: inherit;
+  background-size: cover;
+  background-position: center;
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  /* Hero: el paisaje se levanta, la foto se aleja despacio y el texto entra escalonado */
   .prov-estratos {
     animation: prov-levantar 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
-  .prov-hero-contenido {
-    animation: prov-aparecer 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+  .prov-hero-foto::before {
+    animation: prov-alejar 2.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .prov-hero-foto::before {
+      animation:
+        prov-alejar 2.8s cubic-bezier(0.16, 1, 0.3, 1) both,
+        prov-paralaje linear both;
+      animation-timeline: auto, scroll(root);
+      animation-range: normal, 0 100svh;
+    }
+  }
+
+  .prov-entra {
+    animation: prov-aparecer 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--i, 0) * 100ms + 150ms);
+  }
+
+  .prov-hero-titulo.prov-entra {
+    animation-name: prov-titulo;
+    animation-duration: 1.1s;
+  }
+
+  .prov-btn {
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  /* Historia: la línea se llena con el scroll y cada punto late al aparecer */
+  @supports (animation-timeline: view()) {
+    .prov-hitos {
+      position: relative;
+      view-timeline: --prov-linea block;
+    }
+
+    .prov-hitos::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -2px;
+      width: 2px;
+      background: var(--prov-roca);
+      transform-origin: top;
+      animation: prov-crecer linear both;
+      animation-timeline: --prov-linea;
+      animation-range: entry 30% cover 65%;
+    }
+  }
+
+  .prov-hito[data-shown]::before {
+    animation: prov-punto 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s both;
+  }
+
+  .prov-hito-fecha {
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+  }
+
+  .prov-hito:not([data-shown]) .prov-hito-fecha {
+    transform: translateX(-14px);
+  }
+
+  /* Lugares: se destapan de abajo hacia arriba y la foto se acomoda */
+  .prov-lugar[data-reveal] {
+    transform: none;
+    clip-path: inset(18% 0 0 0 round var(--prov-radio));
+    transition:
+      opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+      clip-path 1s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--d, 0) * 110ms);
+  }
+
+  .prov-lugar[data-reveal][data-shown] {
+    clip-path: inset(0 0 0 0 round var(--prov-radio));
+  }
+
+  .prov-lugar::before {
+    scale: 1.18;
+    transition: scale 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--d, 0) * 110ms);
+  }
+
+  .prov-lugar[data-shown]::before {
+    scale: 1;
+  }
+
+  .prov-lugar-texto {
+    transition:
+      opacity 0.7s ease,
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--d, 0) * 110ms + 300ms);
+  }
+
+  .prov-lugar:not([data-shown]) .prov-lugar-texto {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  /* Sabores y épocas: las líneas se dibujan de izquierda a derecha */
+  .prov-sabor {
+    position: relative;
+    border-top-color: transparent;
+  }
+
+  .prov-sabor::before,
+  .prov-epoca::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--d, 0) * 90ms + 150ms);
+  }
+
+  .prov-sabor::before {
+    top: -1px;
+    height: 1px;
+    background: var(--prov-linea);
+  }
+
+  .prov-epoca {
+    border-top-color: transparent;
+  }
+
+  .prov-epoca::before {
+    top: -5px;
+    height: 5px;
+    background: var(--epoca-color);
+  }
+
+  .prov-sabor[data-shown]::before,
+  .prov-epoca[data-shown]::before {
+    transform: none;
+  }
+
+  .prov-sabor h3 {
+    transition: color 0.25s ease;
+  }
+
+  /* Fiestas: el mes salta al aparecer */
+  .prov-evento[data-shown] .prov-evento-mes {
+    display: inline-block;
+    animation: prov-pop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    animation-delay: calc(var(--d, 0) * 90ms + 200ms);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .prov-btn:hover {
+    transform: translateY(-2px);
+  }
+
+  /* Al entrar el mouse responde rápido; al salir vuelve con la transición lenta */
+  .prov-lugar[data-shown]:hover::before {
+    scale: 1.06;
+    transition-duration: 0.7s;
+    transition-delay: 0s;
+  }
+
+  .prov-sabor:hover h3 {
+    color: var(--prov-roca);
   }
 }
 
@@ -325,6 +528,53 @@
   from {
     opacity: 0;
     transform: translateY(24px);
+  }
+}
+
+@keyframes prov-titulo {
+  from {
+    opacity: 0;
+    transform: translateY(0.25em);
+    filter: blur(10px);
+  }
+}
+
+@keyframes prov-alejar {
+  from {
+    scale: 1.12;
+  }
+}
+
+@keyframes prov-paralaje {
+  to {
+    translate: 0 12%;
+  }
+}
+
+@keyframes prov-crecer {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes prov-punto {
+  0% {
+    transform: scale(0);
+  }
+  45% {
+    transform: scale(1.5);
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--prov-roca) 50%, transparent);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 12px transparent;
+  }
+}
+
+@keyframes prov-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
   }
 }
 
@@ -506,16 +756,18 @@
 }
 
 .prov-epoca {
+  --epoca-color: var(--prov-e2);
+  position: relative;
   padding-top: 1rem;
-  border-top: 5px solid var(--prov-e2);
+  border-top: 5px solid var(--epoca-color);
 }
 
 .prov-epoca:nth-child(2) {
-  border-top-color: var(--prov-roca);
+  --epoca-color: var(--prov-roca);
 }
 
 .prov-epoca:nth-child(3) {
-  border-top-color: var(--prov-cielo);
+  --epoca-color: var(--prov-cielo);
 }
 
 .prov-consejo {

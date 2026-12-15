@@ -33,6 +33,12 @@ PROVINCIAS = {
     for archivo in (RAIZ / "src" / "data" / "provincias").glob("*.json")
 }
 
+# Páginas especiales (Malvinas, Antártida), buscadas por nombre: src/data/especiales/<slug>.json
+ESPECIALES = {}
+for _archivo in (RAIZ / "src" / "data" / "especiales").glob("*.json"):
+    _datos = json.loads(_archivo.read_text(encoding="utf-8"))
+    ESPECIALES[_datos["nombre"]] = _datos
+
 SYSTEM = """Sos Mateito, el asistente de viaje de "Vueltita Matera" (un pibe joven, matero y re buena onda), una guía de turismo por la Argentina.
 Hablás en español rioplatense, con voseo, cálido y directo, como alguien que conoce el país y recomienda a un amigo.
 
@@ -60,6 +66,11 @@ def armar_instrucciones(provincia: str) -> str:
     if not provincia:
         return SYSTEM
     texto = SYSTEM + f"\n\nEl usuario está mirando la página de {provincia}. Enfocá tus respuestas ahí, salvo que pregunte por otro lugar del país."
+    especial = ESPECIALES.get(provincia)
+    if especial:
+        # Es solo texto: va completo como contexto
+        texto += "\n\nGuía de Vueltita Matera para esta página (JSON):\n" + json.dumps(especial, ensure_ascii=False)
+        return texto
     guia = PROVINCIAS.get(_slug(provincia))
     if guia:
         # Solo el contenido útil para responder; sin rutas de imágenes ni colores.

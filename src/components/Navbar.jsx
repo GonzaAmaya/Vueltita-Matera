@@ -13,6 +13,9 @@ function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
   const enHome = pathname === "/";
+  // Páginas con su propio #asistente
+  const conAsistente =
+    pathname.startsWith("/provincia/") || pathname === "/malvinas" || pathname === "/antartida";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 50);
@@ -44,7 +47,7 @@ function Navbar() {
         {LINKS.map((l) => (
           <li key={l.hash}>
             {/* En una provincia, "Asistente" apunta a su propio asistente */}
-            {enHome || l.hash === "asistente" ? (
+            {enHome || (l.hash === "asistente" && conAsistente) ? (
               <a href={`#${l.hash}`} className="nav-btn" onClick={cerrar}>
                 {l.texto}
               </a>

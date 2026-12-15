@@ -45,7 +45,7 @@
 }
 
 .cred-grupo h2 a:hover {
-  color: var(--vm-tierra);
+  color: var(--vm-tierra-texto);
 }
 
 .cred-grupo ul {
@@ -79,7 +79,7 @@
 }
 
 .cred-detalle a {
-  color: var(--vm-tierra);
+  color: var(--vm-tierra-texto);
 }
 
 .cred-cambios {

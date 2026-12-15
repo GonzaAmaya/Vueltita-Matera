@@ -1,0 +1,73 @@
+/* Fondo oscuro como la cabecera de Créditos: el navbar es transparente
+   con texto blanco y sobre crema no se lee. */
+.noenc {
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
+  padding-block: calc(var(--vm-nav-alto) + 3rem) 5rem;
+  color: rgba(255, 255, 255, 0.78);
+  background:
+    radial-gradient(ellipse 70% 60% at 100% 0%,
+      color-mix(in oklab, var(--vm-naranja) 14%, transparent), transparent 70%),
+    var(--vm-tinta);
+}
+
+.noenc .vm-titulo {
+  color: #fff;
+}
+
+.noenc .vm-eyebrow {
+  color: var(--vm-naranja);
+}
+
+.noenc-contenido > p {
+  max-width: 52ch;
+  margin-top: 1rem;
+  font-size: 1.2rem;
+}
+
+/* Número grande de fondo: decorativo, el texto real está en el h1 */
+.noenc-numero {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-family: var(--vm-display);
+  font-size: clamp(5rem, 18vw, 10rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: color-mix(in oklab, var(--vm-naranja) 30%, transparent);
+}
+
+.noenc-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-top: 2rem;
+}
+
+.noenc-boton {
+  padding: 0.8rem 1.4rem;
+  font-family: var(--vm-display);
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+  background: var(--vm-naranja);
+  border-radius: 12px;
+  transition: background-color 0.2s ease;
+}
+
+.noenc-boton:hover {
+  background: var(--vm-naranja-osc);
+}
+
+.noenc-link {
+  font-family: var(--vm-display);
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+}
+
+.noenc-link:hover {
+  text-decoration: underline;
+}

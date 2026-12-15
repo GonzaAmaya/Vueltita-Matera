@@ -1,0 +1,111 @@
+{
+  "slug": "malvinas",
+  "nombre": "Islas Malvinas",
+  "titulo": "Malvinas",
+  "eyebrow": "Historia y memoria",
+  "bajada": "Una historia argentina, contada desde el continente.",
+  "descripcion": "La historia de las Islas Malvinas desde la Argentina: Puerto Soledad, 1833, la guerra de 1982 y los lugares del continente donde se las recuerda.",
+  "intro": "A unos 500 kilómetros de la costa patagónica, las Malvinas forman parte de la provincia de Tierra del Fuego, Antártida e Islas del Atlántico Sur. Su historia atraviesa dos siglos de la Argentina: el reclamo diplomático, una guerra y una memoria que se mantiene viva en cada ciudad del país.",
+  "cifras": [
+    { "valor": "1833", "texto": "año de la ocupación británica" },
+    { "valor": "74", "texto": "días duró la guerra de 1982" },
+    { "valor": "649", "texto": "argentinos murieron en el conflicto" }
+  ],
+  "linea": [
+    {
+      "anio": "1764",
+      "titulo": "Puerto Luis",
+      "texto": "El francés Louis Antoine de Bougainville funda el primer asentamiento en la isla Soledad. Sus marinos venían de Saint-Malo: de «Malouines» sale el nombre «Malvinas»."
+    },
+    {
+      "anio": "1767",
+      "titulo": "Puerto Soledad",
+      "texto": "Francia entrega el asentamiento a España, que lo rebautiza Puerto Soledad y lo gobierna desde Buenos Aires."
+    },
+    {
+      "anio": "1820",
+      "titulo": "La bandera de las Provincias Unidas",
+      "texto": "El coronel de marina David Jewett toma posesión de las islas en nombre de las Provincias Unidas del Río de la Plata."
+    },
+    {
+      "anio": "1829",
+      "titulo": "Luis Vernet, comandante",
+      "texto": "El 10 de junio, Buenos Aires crea la Comandancia Política y Militar de las Malvinas y nombra a Luis Vernet a cargo. Esa fecha es hoy el Día de la Afirmación de los Derechos Argentinos."
+    },
+    {
+      "anio": "1833",
+      "titulo": "La ocupación",
+      "texto": "El 3 de enero, la corbeta británica Clio llega a Puerto Soledad y desaloja a las autoridades argentinas. Desde entonces, la Argentina reclama la restitución de las islas."
+    },
+    {
+      "anio": "1833",
+      "titulo": "El gaucho Rivero",
+      "texto": "En agosto, un grupo de peones encabezado por Antonio Rivero se levanta contra la nueva administración. Para muchos argentinos es un símbolo de resistencia."
+    },
+    {
+      "anio": "1965",
+      "titulo": "Resolución 2065",
+      "texto": "La Asamblea General de las Naciones Unidas reconoce que existe una disputa de soberanía e invita a la Argentina y al Reino Unido a resolverla negociando."
+    },
+    {
+      "anio": "1982",
+      "titulo": "La guerra",
+      "texto": "El 2 de abril, tropas argentinas desembarcan en las islas. El conflicto dura 74 días y termina el 14 de junio. Mueren 649 argentinos, 323 de ellos en el hundimiento del crucero ARA General Belgrano."
+    },
+    {
+      "anio": "1994",
+      "titulo": "En la Constitución",
+      "texto": "La reforma constitucional ratifica la soberanía sobre Malvinas, Georgias del Sur y Sandwich del Sur, y define su recuperación por vías pacíficas como «objetivo permanente e irrenunciable del pueblo argentino»."
+    },
+    {
+      "anio": "2018",
+      "titulo": "Con nombre propio",
+      "texto": "Un acuerdo humanitario con intervención de la Cruz Roja permite identificar a más de cien soldados sepultados en el cementerio de Darwin bajo la inscripción «Soldado argentino solo conocido por Dios»."
+    }
+  ],
+  "fechas": [
+    {
+      "fecha": "3 de enero",
+      "titulo": "Ocupación de 1833",
+      "texto": "Aniversario del desalojo de las autoridades argentinas de Puerto Soledad."
+    },
+    {
+      "fecha": "2 de abril",
+      "titulo": "Día del Veterano y de los Caídos",
+      "texto": "Feriado nacional. Vigilias, actos y homenajes a quienes combatieron en 1982."
+    },
+    {
+      "fecha": "10 de junio",
+      "titulo": "Afirmación de los Derechos",
+      "texto": "Día de la Afirmación de los Derechos Argentinos sobre las Malvinas, Islas y Sector Antártico."
+    }
+  ],
+  "lugares": [
+    {
+      "nombre": "Museo Malvinas e Islas del Atlántico Sur",
+      "ciudad": "Ciudad de Buenos Aires",
+      "texto": "En el Espacio Memoria y Derechos Humanos, ex ESMA. Recorre la geografía, la historia y la guerra con un enfoque de memoria."
+    },
+    {
+      "nombre": "Monumento a los Caídos en Malvinas",
+      "ciudad": "Plaza San Martín, Ciudad de Buenos Aires",
+      "texto": "Los nombres de los caídos en 1982, grabados en placas frente a la Torre Monumental de Retiro."
+    },
+    {
+      "nombre": "Vigilia del 1 al 2 de abril",
+      "ciudad": "Río Grande, Tierra del Fuego",
+      "texto": "Miles de personas esperan la medianoche junto al monumento a los Héroes de Malvinas. Es una de las vigilias más convocantes del país."
+    },
+    {
+      "nombre": "Plaza Islas Malvinas",
+      "ciudad": "Ushuaia, Tierra del Fuego",
+      "texto": "Sobre la costanera, frente al canal Beagle: el lugar de los actos de cada 2 de abril en la capital fueguina."
+    },
+    {
+      "nombre": "El regreso de los soldados",
+      "ciudad": "Puerto Madryn, Chubut",
+      "texto": "En junio de 1982, los buques que traían a miles de soldados argentinos llegaron a este puerto, y los vecinos salieron a recibirlos."
+    }
+  ],
+  "cierre": "El reclamo argentino por Malvinas es pacífico y se sostiene por la vía diplomática. Recordar su historia, visitar sus lugares de memoria y honrar a los veteranos es también una forma de recorrer el país."
+}

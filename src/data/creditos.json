@@ -1,5 +1,15 @@
 {
-  "sitio": [],
+  "sitio": [
+    {
+      "archivo": "src/data/mapaAustral.js",
+      "etiqueta": "Mapa: Malvinas y Antártida",
+      "titulo": "Natural Earth 1:50m",
+      "autor": "Natural Earth",
+      "licencia": "Dominio público",
+      "fuente": "https://www.naturalearthdata.com",
+      "cambios": "Reproyectado y simplificado"
+    }
+  ],
   "imagenes": {
     "/provincias/buenos-aires/delta-del-tigre.webp": {
       "titulo": "Canales del Delta de Tigre 03",

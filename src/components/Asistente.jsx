@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import Mateito from "./Mateito.jsx";
 import "./Asistente.css";
 
@@ -17,9 +18,10 @@ const sugerenciasPara = (provincia) => [
 /**
  * Chat con el asistente de viaje. Habla con /api/chat (ver server/index.js),
  * que recibe la conversación y devuelve la respuesta como texto en streaming.
- * Si se pasa `provincia`, el asistente se enfoca en esa provincia.
+ * Si se pasa `provincia`, el asistente se enfoca en esa provincia (o lugar).
+ * `sugerencias` y `saludo` reemplazan las preguntas de ejemplo y la presentación por defecto.
  */
-function Asistente({ provincia }) {
+function Asistente({ provincia, sugerencias: propias, saludo }) {
   const [mensajes, setMensajes] = useState([]);
   const [texto, setTexto] = useState("");
   const [cargando, setCargando] = useState(false);
@@ -87,13 +89,15 @@ function Asistente({ provincia }) {
     }
   }
 
-  const sugerencias = provincia ? sugerenciasPara(provincia) : SUGERENCIAS_GENERALES;
+  const sugerencias = propias ?? (provincia ? sugerenciasPara(provincia) : SUGERENCIAS_GENERALES);
   const ultimo = mensajes[mensajes.length - 1];
   const esperandoPrimerToken = cargando && ultimo?.role === "assistant" && !ultimo.content;
 
   // La presentación es solo visual: no se manda al servidor para respetar el
   // contrato de /api/chat (la conversación tiene que empezar con "user").
-  const presentacion = provincia
+  const presentacion = saludo
+    ? saludo
+    : provincia
     ? `¡Buenas! Soy Mateito, tu compañero de ruta. Ya que andás pispeando ${provincia}, cebame una pregunta: te cuento qué ver, cuándo conviene ir, qué comer y cómo moverte.`
     : "¡Buenas! Soy Mateito, tu compañero de ruta en Vueltita Matera. Contame cuántos días tenés y qué te gusta, y te armo la vuelta por la Argentina: destinos, épocas, comidas y cómo moverte.";
 
@@ -179,6 +183,11 @@ function Asistente({ provincia }) {
           {cargando ? "…" : "Enviar"}
         </button>
       </form>
+      {/* Aviso obligado: los mensajes salen hacia un proveedor de IA */}
+      <p className="asis-aviso">
+        Mateito usa inteligencia artificial y puede equivocarse. No compartas datos personales.{" "}
+        <Link to="/privacidad#asistente">Cómo tratamos tus mensajes</Link>
+      </p>
     </div>
   );
 }

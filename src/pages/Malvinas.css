@@ -1,0 +1,579 @@
+/* Malvinas: tono editorial y sobrio, azul noche con celeste. Tipografía serif
+   (Newsreader) en los títulos para diferenciarla de las landings de provincia. */
+.malv {
+  --malv-noche: #0f1f33;
+  --malv-noche-2: #16304d;
+  --malv-celeste: #74acdf;
+  --malv-sol: #f6b40e;
+  --malv-papel: #f7f3ea;
+
+  background: var(--malv-papel);
+  color: var(--vm-tinta);
+}
+
+/* ---------- Hero ---------- */
+.malv-hero {
+  padding: calc(var(--vm-nav-alto) + clamp(2.5rem, 7vw, 5rem)) 0 clamp(2rem, 5vw, 3.5rem);
+  color: #fff;
+  background:
+    radial-gradient(ellipse 60% 70% at 85% 30%, rgba(116, 172, 223, 0.22), transparent 70%),
+    linear-gradient(180deg, var(--malv-noche) 0%, var(--malv-noche-2) 100%);
+}
+
+.malv-hero-grilla {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+.malv-eyebrow {
+  font-family: var(--vm-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--malv-celeste);
+}
+
+.malv-titulo {
+  margin: 0.4rem 0 0.8rem;
+  font-family: var(--vm-texto);
+  font-size: clamp(3.6rem, 11vw, 8.25rem);
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+}
+
+.malv-bajada {
+  max-width: 30ch;
+  font-family: var(--vm-texto);
+  font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+  font-style: italic;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.malv-silueta {
+  width: 100%;
+  max-height: 360px;
+  fill: var(--malv-celeste);
+  filter: drop-shadow(0 0 28px rgba(116, 172, 223, 0.35));
+}
+
+.malv-cifras {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.malv-cifra dt {
+  font-family: var(--vm-texto);
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--malv-sol);
+}
+
+.malv-cifra dd {
+  margin: 0.35rem 0 0;
+  font-family: var(--vm-display);
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* ---------- Intro ---------- */
+.malv-intro {
+  padding-block: clamp(3rem, 8vw, 5.5rem);
+}
+
+.malv-intro p {
+  max-width: 62ch;
+  font-family: var(--vm-texto);
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  line-height: 1.55;
+  color: var(--vm-cafe);
+}
+
+.malv-h2 {
+  margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
+  font-family: var(--vm-texto);
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+/* ---------- Línea de tiempo ---------- */
+.malv-linea {
+  padding-bottom: clamp(3.5rem, 9vw, 6rem);
+}
+
+.malv-hitos {
+  position: relative;
+  max-width: 820px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* La línea vertical pasa por el punto de cada hito */
+.malv-hitos::before {
+  content: "";
+  position: absolute;
+  top: 0.6rem;
+  bottom: 0.6rem;
+  left: 7.25rem;
+  width: 2px;
+  background: linear-gradient(var(--malv-celeste), color-mix(in oklab, var(--malv-celeste) 30%, transparent));
+}
+
+.malv-hito {
+  position: relative;
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: 2.5rem;
+  padding-bottom: 2.25rem;
+}
+
+.malv-hito::before {
+  content: "";
+  position: absolute;
+  top: 0.55rem;
+  left: calc(7.25rem - 5px);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--malv-papel);
+  border: 2px solid var(--malv-noche-2);
+}
+
+.malv-anio {
+  font-family: var(--vm-texto);
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.1;
+  text-align: right;
+  color: var(--malv-noche-2);
+}
+
+.malv-hito h3 {
+  font-family: var(--vm-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.malv-hito p {
+  font-size: 1.08rem;
+  line-height: 1.6;
+  color: var(--vm-cafe);
+}
+
+/* ---------- Fechas ---------- */
+.malv-fechas {
+  padding-block: clamp(3.5rem, 9vw, 6rem);
+  color: #fff;
+  background: var(--malv-noche);
+}
+
+.malv-fechas-lista {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.malv-fechas-lista li {
+  padding: 1.5rem;
+  border: 1px solid rgba(116, 172, 223, 0.3);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.malv-fecha {
+  display: block;
+  font-family: var(--vm-texto);
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--malv-celeste);
+}
+
+.malv-fechas-lista h3 {
+  margin: 0.6rem 0 0.4rem;
+  font-family: var(--vm-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.malv-fechas-lista p {
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.55;
+}
+
+/* ---------- Lugares de memoria ---------- */
+.malv-lugares {
+  padding-block: clamp(3.5rem, 9vw, 6rem);
+}
+
+.malv-lugares-cabecera p {
+  margin: -1.5rem 0 2.25rem;
+  font-family: var(--vm-texto);
+  font-size: 1.2rem;
+  font-style: italic;
+  color: var(--vm-cafe);
+}
+
+.malv-lugares-lista {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.malv-lugares-lista li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1.25rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid color-mix(in oklab, var(--malv-noche) 18%, transparent);
+}
+
+.malv-lugar-num {
+  font-family: var(--vm-texto);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--malv-noche-2);
+}
+
+.malv-lugar-ciudad {
+  font-family: var(--vm-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #2f5f8a;
+}
+
+.malv-lugares-lista h3 {
+  margin: 0.3rem 0 0.4rem;
+  font-family: var(--vm-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.malv-lugares-lista p {
+  line-height: 1.6;
+  color: var(--vm-cafe);
+}
+
+/* ---------- Cierre ---------- */
+.malv-cierre {
+  padding-block: clamp(3.5rem, 9vw, 6rem);
+  background: linear-gradient(180deg, var(--malv-papel), color-mix(in oklab, var(--malv-celeste) 18%, var(--malv-papel)));
+}
+
+.malv-cierre-texto {
+  max-width: 40ch;
+  font-family: var(--vm-texto);
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--malv-noche);
+}
+
+.malv-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-top: 2rem;
+}
+
+.malv-boton {
+  padding: 0.8rem 1.4rem;
+  font-family: var(--vm-display);
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+  background: var(--malv-noche);
+  border-radius: 12px;
+  transition: background-color 0.2s ease;
+}
+
+.malv-boton:hover {
+  background: var(--malv-noche-2);
+}
+
+.malv-link {
+  font-family: var(--vm-display);
+  font-weight: 700;
+  color: var(--malv-noche-2);
+  text-decoration: none;
+}
+
+.malv-link:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 820px) {
+  .malv-hero-grilla,
+  .malv-fechas-lista,
+  .malv-lugares-lista {
+    grid-template-columns: 1fr;
+  }
+
+  .malv-silueta {
+    max-height: 200px;
+  }
+
+  .malv-cifras {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  /* En celular el año va arriba y la línea se corre a la izquierda */
+  .malv-hitos::before {
+    left: 5px;
+  }
+
+  .malv-hito {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+    padding-left: 1.75rem;
+  }
+
+  .malv-hito::before {
+    left: 0;
+  }
+
+  .malv-anio {
+    text-align: left;
+  }
+}
+
+/* ---------- Asistente ---------- */
+.malv-asistente {
+  padding-block: clamp(3.5rem, 9vw, 6rem);
+  background: color-mix(in oklab, var(--malv-celeste) 12%, var(--malv-papel));
+}
+
+.malv-asistente-grilla {
+  display: grid;
+  gap: 2rem;
+}
+
+.malv-asistente .malv-eyebrow {
+  color: #2f5f8a;
+}
+
+.malv-asistente .malv-h2 {
+  margin: 0.4rem 0 1rem;
+}
+
+.malv-asistente-texto {
+  max-width: 40ch;
+  font-family: var(--vm-texto);
+  font-size: 1.2rem;
+  line-height: 1.55;
+  color: var(--vm-cafe);
+}
+
+.malv-asistente-chat .asis {
+  max-width: none;
+}
+
+@media (min-width: 960px) {
+  .malv-asistente-grilla {
+    grid-template-columns: 0.8fr 1.2fr;
+    align-items: center;
+    gap: 4rem;
+  }
+}
+
+/* ---------- Animaciones ---------- */
+/* Franja celeste-blanca-celeste que abre el cierre */
+.malv-cierre .vm-wrap::before {
+  content: "";
+  display: block;
+  width: 120px;
+  height: 6px;
+  margin-bottom: 1.75rem;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--malv-celeste) 33%, #fff 33% 66%, var(--malv-celeste) 66%);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--malv-celeste) 40%, transparent);
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Entrada del hero, escalonada con --i */
+  .malv-entra {
+    animation: malv-subir 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--i, 0) * 110ms + 100ms);
+  }
+
+  /* Las islas se dibujan, se rellenan y después flotan */
+  .malv-silueta {
+    animation: malv-flotar 7s ease-in-out 2.4s infinite;
+  }
+
+  .malv-silueta path {
+    stroke: var(--malv-celeste);
+    stroke-width: 0.2;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    fill-opacity: 0;
+    animation:
+      malv-dibujar 1.8s cubic-bezier(0.65, 0, 0.35, 1) 0.3s forwards,
+      malv-rellenar 0.9s ease-out 1.6s forwards;
+  }
+
+  /* La línea de tiempo se va "llenando" a medida que bajás */
+  @supports (animation-timeline: view()) {
+    .malv-hitos {
+      view-timeline: --malv-linea block;
+    }
+
+    .malv-hitos::after {
+      content: "";
+      position: absolute;
+      top: 0.6rem;
+      bottom: 0.6rem;
+      left: 7.25rem;
+      width: 2px;
+      background: var(--malv-noche-2);
+      transform-origin: top;
+      animation: malv-crecer linear both;
+      animation-timeline: --malv-linea;
+      animation-range: entry 30% cover 70%;
+    }
+  }
+
+  /* El punto de cada hito "late" al aparecer */
+  .malv-hito[data-shown]::before {
+    animation: malv-punto 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s both;
+  }
+
+  .malv-hito .malv-anio {
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+  }
+
+  .malv-hito:not([data-shown]) .malv-anio {
+    transform: translateX(-16px);
+  }
+
+  /* Tarjetas de fechas y lugares responden al pasar el mouse */
+  .malv-fechas-lista li {
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.25s ease,
+      background-color 0.25s ease;
+  }
+
+  .malv-lugar-num,
+  .malv-lugares-lista h3 {
+    transition:
+      transform 0.25s ease,
+      color 0.25s ease;
+  }
+
+  .malv-cierre [data-shown]::before {
+    animation: malv-franja 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+  }
+}
+
+@media (hover: hover) {
+  .malv-fechas-lista li[data-shown]:hover {
+    transform: translateY(-6px);
+    border-color: var(--malv-celeste);
+    background: rgba(116, 172, 223, 0.1);
+  }
+
+  .malv-lugares-lista li:hover .malv-lugar-num {
+    transform: translateX(4px);
+    color: var(--malv-celeste);
+  }
+
+  .malv-lugares-lista li:hover h3 {
+    color: #2f5f8a;
+  }
+}
+
+@keyframes malv-subir {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@keyframes malv-dibujar {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes malv-rellenar {
+  to {
+    fill-opacity: 1;
+  }
+}
+
+@keyframes malv-flotar {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes malv-crecer {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes malv-punto {
+  0% {
+    transform: scale(0);
+  }
+  60% {
+    transform: scale(1.5);
+    background: var(--malv-celeste);
+  }
+  100% {
+    transform: scale(1);
+    background: var(--malv-celeste);
+  }
+}
+
+@keyframes malv-franja {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (max-width: 820px) {
+  .malv-hitos::after {
+    left: 5px;
+  }
+}
+
+/* Chips del asistente con la paleta de la página */
+.malv-asistente-chat .asis-chip {
+  color: #24507a;
+  background: #eaf2fa;
+}
+
+.malv-asistente-chat .asis-chip:hover {
+  border-color: var(--malv-celeste);
+  background: #fff;
+}

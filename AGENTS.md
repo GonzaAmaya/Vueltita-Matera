@@ -16,7 +16,10 @@ Cada provincia tiene su landing en `/provincia/:slug`, generada 100 % desde un J
 - **Asistente** (dos backends intercambiables, mismo contrato, puerto 8787):
   - `server/index.js` — Node `http` puro + `@anthropic-ai/sdk` (Claude). Usa `ANTHROPIC_API_KEY`.
   - `server-py/main.py` — FastAPI + `google-genai` (Gemini, API de Interactions). Usa `GEMINI_API_KEY`.
-    Es el que está configurado hoy en `.env`. Además inyecta el JSON de la provincia como contexto.
+    Es el que está configurado hoy en `.env`. Además inyecta el JSON de la provincia (o de la página
+    especial) como contexto.
+  - `<Asistente provincia sugerencias? saludo?>`: las dos últimas props reemplazan las preguntas de
+    ejemplo y la presentación (las usan Malvinas y Antártida).
 - **Lint**: oxlint (`.oxlintrc.json`). No hay tests ni formateador configurado.
 
 ## Comandos
@@ -27,7 +30,7 @@ npm run dev          # Vite en :5173, proxy /api -> :8787
 npm run server       # asistente Node + Claude (o bien:)
 npm run server:py    # asistente Python + Gemini (requiere server-py/.venv)
 npm run lint         # oxlint
-npm run build        # build a dist/
+npm run build        # build a dist/ (definí SITIO_URL para el SEO, ver abajo)
 ```
 
 `server:py` usa rutas de Windows (`server-py\.venv\Scripts\python`); el entorno de desarrollo es Windows.
@@ -36,16 +39,25 @@ npm run build        # build a dist/
 
 ```
 index.html                 fuentes (Bricolage Grotesque + Newsreader), meta, lang es-AR
-src/main.jsx               rutas: "/" Home, "/provincia/:slug" Provincia, "*" Home
-src/pages/                 Home.jsx, Provincia.jsx (+ CSS)
+src/main.jsx               rutas: "/" Home, "/provincia/:slug" Provincia, "/malvinas", "/antartida", "/creditos",
+                           "/privacidad" y "/terminos" (Legal), "*" NoEncontrada (404)
+src/data/legal.json        textos de privacidad y términos ({contacto} y {proveedorIA} se reemplazan)
+src/pages/                 Home.jsx, Provincia.jsx, Creditos.jsx, NoEncontrada.jsx (+ CSS)
 src/components/            Navbar, Hero, Historia, Mapa, Asistente, ProvinciaLanding, Footer (+ CSS)
-src/data/mapaPaths.js      paths SVG (viewBox 0 0 800 1000) + id, nombre y slug de cada jurisdicción
+src/data/mapaPaths.js      paths SVG (viewBox 0 0 800 1000, Mercator) + id, nombre y slug de cada jurisdicción
+src/data/mapaAustral.js    Malvinas + recuadro de la Antártida Argentina (generado, no editar a mano)
+scripts/generarMapaAustral.mjs  genera mapaAustral.js desde Natural Earth (instrucciones adentro)
 src/data/provincias.js     carga todos los JSON con import.meta.glob (eager)
 src/data/provincias/*.json una provincia por archivo, <slug>.json
+src/data/especiales/*.json  contenido de las páginas propias de Malvinas y Antártida (formato libre,
+                           no siguen la tabla de provincias; las leen Malvinas.jsx/Antartida.jsx, el SEO
+                           y server-py, que las pasa como contexto buscándolas por `nombre`)
 src/hooks/                 useReveal (aparición al scroll), useCarruselInfinito
 src/utils/irASeccion.js    scroll centrado a una sección, compensando el navbar
 src/index.css              tokens globales (--vm-*), reset, utilidades (.vm-wrap, .vm-titulo, data-reveal)
 public/                    logos; imágenes de provincias en public/provincias/<slug>/
+public/og/<slug>.jpg       vistas previas al compartir (1200×630); inicio.jpg es la del home
+vite-plugins/seo.js        SEO: meta/OG/JSON-LD por página, robots.txt, sitemap.xml, llms.txt
 server/, server-py/        backends del asistente
 ```
 
@@ -70,9 +82,13 @@ Si cambiás el contrato, cambialo en **los dos** servidores y en `src/components
 - **CSS**: un `.css` por componente, importado desde el `.jsx`. Prefijos por bloque:
   `vm-` global, `prov-` landing de provincia, `asis-` asistente, `nav`, `home-`, `prox-`.
   Usá las variables de `src/index.css` (`--vm-crema`, `--vm-naranja`, `--vm-display`, …).
+  Texto color tierra sobre fondo claro: `--vm-tierra-texto` (`--vm-tierra` no llega al contraste AA).
 - **Accesibilidad / movimiento**: respetar siempre `prefers-reduced-motion` (los hooks ya lo hacen);
   mantener `aria-*`, `visually-hidden` y roles existentes.
-- **Animación al scroll**: agregar `data-reveal` (y `style={{ "--d": n }}` para escalonar); `useReveal()` se llama en la página.
+- **Animación al scroll**: agregar `data-reveal` (y `style={{ "--d": n }}` para escalonar); `useReveal()` se llama en la página
+  (`useReveal(slug)` en Provincia, para que vuelva a buscar elementos al cambiar de provincia).
+  Animaciones más elaboradas (hero, líneas que se dibujan, zoom de fotos) van en CSS dentro de
+  `@media (prefers-reduced-motion: no-preference)`; sin movimiento, la página se ve completa.
 - Componentes como `function Nombre() {}` + `export default`. Sin librerías de UI nuevas sin consultar.
 - Comentarios cortos que explican el *por qué*, en español.
 
@@ -100,9 +116,33 @@ Toda provincia sigue exactamente el formato de `salta.json`. Cantidades fijas (e
   su crédito. No subas imágenes sin autor y licencia claros.
 - No inventes precios, horarios ni alojamientos en los JSON (misma regla que el asistente).
 - Agregar/editar una provincia **no requiere tocar código**; el sitio y `server-py` leen los JSON.
+- El `lema` es también la descripción al compartir el link (og:description): que se entienda solo.
+
+## SEO y vistas previas al compartir
+
+Los buscadores y WhatsApp/redes leen el HTML sin ejecutar JS, así que `vite-plugins/seo.js` lo
+genera en el build a partir de los JSON (nada que tocar al agregar una provincia):
+
+- `dist/provincia/<slug>.html` y `dist/creditos.html`: copias de `index.html` con título,
+  descripción (`lema`), canonical, Open Graph y JSON-LD propios (`TouristDestination` con los 5
+  `lugares` + miga de pan). El home lleva `WebSite`.
+- `robots.txt` (bloquea `/api/`), `sitemap.xml` (home, provincias y créditos) y `llms.txt`.
+- **`SITIO_URL`** (p. ej. `https://dominio.com.ar`, en `.env` o en el entorno del build):
+  canonical, og:image y el sitemap necesitan URL absoluta. Sin ella el build avisa, no genera
+  `sitemap.xml` y las imágenes no se ven al compartir.
+- La imagen al compartir es `public/og/<slug>.jpg` (1200×630); si falta, se usa el `hero`.
+  Se genera con el comando de la skill `imagenes-provincia`.
+- La 404 (`NoEncontrada`) agrega `noindex` y saca el canonical del inicio mientras está abierta.
+- El hosting tiene que servir `/provincia/<slug>` desde `provincia/<slug>.html` y `/creditos`,
+  `/malvinas`, `/antartida`, `/privacidad` y `/terminos` desde su `.html` (Netlify, Cloudflare Pages y GitHub Pages lo hacen solos; en Vercel,
+  `cleanUrls: true`), y el resto de las rutas desde `index.html`.
+- Verificación: `vite preview` + Lighthouse; hoy da SEO 100 en home, provincia y créditos.
 
 ## Seguridad
 
+- **Privacidad**: `/privacidad` describe lo que el sitio hace hoy (sin cookies propias ni analítica,
+  conversaciones sin guardar, `store=False` en Gemini). Si cambiás algo de eso, actualizá
+  `src/data/legal.json` y su fecha `actualizado`. El aviso debajo del chat no se saca.
 - `.env` está en `.gitignore`: **nunca** lo leas en voz alta, lo commitees ni lo copies a otro archivo.
 - Las API keys viven solo en los servidores; el frontend llama a `/api/*` vía proxy de Vite.
 - Mantener las validaciones de entrada de ambos servidores (tamaño de body, roles, longitudes).

@@ -9,6 +9,50 @@
   color: var(--vm-cafe);
 }
 
+.home-asistente-lista {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0 0 2rem;
+  padding: 0;
+  list-style: none;
+  font-family: var(--vm-display);
+  font-weight: 600;
+  color: var(--vm-tierra-texto);
+}
+
+.home-asistente-lista li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.home-asistente-lista li::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--vm-naranja);
+}
+
+/* En escritorio el chat ocupa la columna derecha entera, sin hueco al costado */
+@media (min-width: 960px) {
+  .home-asistente-grilla {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4rem);
+  }
+
+  .home-asistente-chat .asis {
+    max-width: none;
+  }
+
+  .home-asistente-lista {
+    margin-bottom: 0;
+  }
+}
+
 .asis {
   display: flex;
   flex-direction: column;
@@ -129,7 +173,7 @@
   text-align: left;
   font-family: var(--vm-display);
   font-size: 0.9rem;
-  color: var(--vm-tierra);
+  color: var(--vm-tierra-texto);
   background: var(--vm-crema);
   border: 1px solid transparent;
   border-radius: 999px;
@@ -276,4 +320,18 @@
     opacity: 0;
     transform: translateY(8px) scale(0.97);
   }
+}
+
+/* Aviso de privacidad debajo del campo de texto */
+.asis-aviso {
+  margin: 0;
+  padding: 0 0.9rem 0.75rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #6b5a48;
+}
+
+.asis-aviso a {
+  color: var(--vm-tierra-texto);
+  text-underline-offset: 2px;
 }

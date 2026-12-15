@@ -4,8 +4,9 @@ import { useEffect } from "react";
  * Hace aparecer al hacer scroll todo elemento con el atributo `data-reveal`.
  * Cuando entra en pantalla le agrega `data-shown` (el CSS está en index.css).
  * Para escalonar varios elementos, pasales style={{ "--d": índice }}.
+ * `clave`: si cambia (p. ej. el slug de la provincia), vuelve a buscar elementos nuevos.
  */
-export function useReveal() {
+export function useReveal(clave) {
   useEffect(() => {
     const elementos = document.querySelectorAll("[data-reveal]:not([data-shown])");
     const mostrar = (el) => el.setAttribute("data-shown", "");
@@ -32,5 +33,5 @@ export function useReveal() {
 
     elementos.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, []);
+  }, [clave]);
 }

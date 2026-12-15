@@ -1,0 +1,69 @@
+{
+  "slug": "antartida",
+  "nombre": "Antártida Argentina",
+  "titulo": "Antártida",
+  "eyebrow": "Sector Antártico Argentino",
+  "bajada": "Hielo, ciencia y más de un siglo de presencia argentina en el continente blanco.",
+  "descripcion": "La Antártida Argentina: el sector entre los 25° y 74° O, las seis bases permanentes, más de un siglo de presencia y cómo se viaja desde Ushuaia.",
+  "intro": "El Sector Antártico Argentino se extiende entre los meridianos 25° y 74° Oeste, desde el paralelo 60° Sur hasta el Polo. Forma parte de la provincia de Tierra del Fuego, y la Argentina lo ocupa sin interrupción desde 1904.",
+  "cifras": [
+    { "valor": "1904", "texto": "desde ese año hay presencia argentina ininterrumpida" },
+    { "valor": "6", "texto": "bases permanentes, habitadas todo el año" },
+    { "valor": "1959", "texto": "la Argentina firma el Tratado Antártico" }
+  ],
+  "bases": [
+    {
+      "nombre": "Orcadas",
+      "lugar": "Isla Laurie, Orcadas del Sur",
+      "texto": "Funciona desde 1904: es la base más antigua de la Antártida en actividad continua."
+    },
+    {
+      "nombre": "Esperanza",
+      "lugar": "Bahía Esperanza, Península Antártica",
+      "texto": "Viven familias con chicos y tiene escuela. Allí nació en 1978 Emilio Marcos Palma, la primera persona nacida en la Antártida."
+    },
+    {
+      "nombre": "Marambio",
+      "lugar": "Isla Marambio",
+      "texto": "Inaugurada en 1969. Su pista permite aterrizar aviones con ruedas: es la puerta de entrada aérea al sector."
+    },
+    {
+      "nombre": "Carlini",
+      "lugar": "Isla 25 de Mayo, Shetland del Sur",
+      "texto": "Antes llamada Jubany, es uno de los centros de investigación científica más activos del país en la Antártida."
+    },
+    {
+      "nombre": "San Martín",
+      "lugar": "Bahía Margarita, Península Antártica",
+      "texto": "Fundada en 1951, fue la primera base argentina al sur del Círculo Polar Antártico."
+    },
+    {
+      "nombre": "Belgrano II",
+      "lugar": "Costa del mar de Weddell",
+      "texto": "La base argentina más austral, a unos 1.300 kilómetros del Polo Sur."
+    }
+  ],
+  "hitos": [
+    { "anio": "1904", "texto": "Se iza la bandera en la isla Laurie: nace la base Orcadas." },
+    { "anio": "1951", "texto": "Se funda la base San Martín, al sur del Círculo Polar." },
+    { "anio": "1959", "texto": "La Argentina es uno de los doce países que firman el Tratado Antártico." },
+    { "anio": "1965", "texto": "La Operación 90 llega al Polo Sur por tierra: la primera expedición argentina en lograrlo." },
+    { "anio": "1978", "texto": "Nace en Esperanza la primera persona de la Antártida." },
+    { "anio": "2004", "texto": "La Secretaría del Tratado Antártico se instala en Buenos Aires." }
+  ],
+  "viajar": {
+    "titulo": "Cómo se llega",
+    "texto": "La gran mayoría de los cruceros antárticos del mundo salen de Ushuaia. El viaje cruza el pasaje de Drake, unos dos días de navegación, hasta la Península Antártica.",
+    "puntos": [
+      { "titulo": "Cuándo", "texto": "De noviembre a marzo, durante el verano austral. El resto del año el mar se congela y no hay viajes turísticos." },
+      { "titulo": "Desde dónde", "texto": "Ushuaia es la puerta de entrada: conviene sumar unos días para recorrer Tierra del Fuego antes o después." },
+      { "titulo": "Cómo se visita", "texto": "Las bajadas a tierra siguen las normas del Tratado Antártico: grupos chicos, distancia con la fauna y nada se lleva ni se deja." }
+    ]
+  },
+  "fauna": ["Pingüino papúa", "Pingüino de Adelia", "Pingüino barbijo", "Foca de Weddell", "Elefante marino", "Ballena jorobada", "Petrel gigante", "Skúa"],
+  "fecha": {
+    "fecha": "22 de febrero",
+    "titulo": "Día de la Antártida Argentina",
+    "texto": "Recuerda el izamiento de la bandera en la base Orcadas en 1904."
+  }
+}

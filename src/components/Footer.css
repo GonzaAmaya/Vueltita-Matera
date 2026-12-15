@@ -101,6 +101,12 @@ footer.pie p {
   color: rgba(255, 255, 255, 0.55);
 }
 
+.pie-enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
 .pie-legal .pie-creditos {
   text-decoration: underline;
   text-underline-offset: 3px;
