@@ -20,11 +20,14 @@ from google import genai
 # La API de Interactions tiene sus propias clases de error (no las de google.genai.errors)
 from google.genai._interactions import APIError, AuthenticationError, PermissionDeniedError, RateLimitError
 
+from limite import ip_del_cliente, verificar_limite
+
 log = logging.getLogger("asistente")
 
 MODELO = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 MAX_MENSAJES = 20
 MAX_CARACTERES = 2000
+MAX_CUERPO = 100_000  # bytes, igual que el servidor de Node
 
 RAIZ = Path(__file__).resolve().parent.parent
 # Una provincia por archivo: src/data/provincias/<slug>.json
@@ -107,10 +110,22 @@ def validar_mensajes(messages) -> list[dict] | None:
     return pasos
 
 
+async def leer_json(request: Request):
+    """Lee el cuerpo cortando antes de MAX_CUERPO, para no cargar en memoria pedidos gigantes."""
+    cuerpo = bytearray()
+    async for parte in request.stream():
+        cuerpo += parte
+        if len(cuerpo) > MAX_CUERPO:
+            raise OverflowError
+    return json.loads(cuerpo or b"{}")
+
+
 @app.post("/api/chat")
 async def chat(request: Request):
     try:
-        body = await request.json()
+        body = await leer_json(request)
+    except OverflowError:
+        return JSONResponse({"error": "Cuerpo demasiado grande."}, status_code=413)
     except ValueError:
         return JSONResponse({"error": "JSON inválido."}, status_code=400)
     if not isinstance(body, dict):
@@ -119,6 +134,14 @@ async def chat(request: Request):
     pasos = validar_mensajes(body.get("messages"))
     if pasos is None:
         return JSONResponse({"error": "Conversación inválida."}, status_code=400)
+
+    limite = verificar_limite(ip_del_cliente(request))
+    if limite:
+        return JSONResponse(
+            {"error": limite["mensaje"]},
+            status_code=429,
+            headers={"Retry-After": str(limite["reintentar_en"])},
+        )
 
     provincia = body.get("provincia")
     provincia = provincia[:60].strip() if isinstance(provincia, str) else ""

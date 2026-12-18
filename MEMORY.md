@@ -37,6 +37,11 @@ Actualizala cuando se tome una decisión que no se deduce del código.
 - Tipografías: Bricolage Grotesque (títulos, `--vm-display`) y Newsreader (texto, `--vm-texto`).
 - **SEO generado en el build** (`vite-plugins/seo.js`), no con SSR ni librerías: un `.html` por
   provincia con sus etiquetas, más robots/sitemap/llms.txt. Mantiene el sitio como estático puro.
+- **Rate limiting en memoria, sin dependencias** (`limite.js` / `limite.py`): 8 consultas/min y
+  60/día por IP, tope global de 1500/día (día de Argentina), configurables por `.env`. Se cuenta
+  después de validar, así los pedidos inválidos no gastan cupo. Implica desplegar el asistente
+  como **un solo proceso siempre prendido** (uvicorn sin `--workers`); si se pasa a serverless o
+  varias instancias, hay que moverlo a Redis/KV o al rate limiting del hosting.
 - **Imágenes para compartir en JPG** (`public/og/`), no WebP: WhatsApp no siempre muestra WebP.
   Se generan con `npx sharp-cli` y se commitean (instalar `sharp` como dependencia quedó descartado).
 - **URLs inexistentes → página 404** (`NoEncontrada`), no el home.
@@ -66,7 +71,10 @@ Cosas que solo se pueden hacer (o verificar) con el sitio en un dominio real.
       `/malvinas`, `/antartida`, `/privacidad` y `/terminos` → su `.html`; todo lo demás → `index.html` (SPA). Netlify, Cloudflare Pages y GitHub Pages
       lo hacen solos; en Vercel, `cleanUrls: true` + rewrite a `index.html`.
 - [ ] Desplegar el asistente bajo el mismo dominio (`/api/chat`), con la API key solo en el
-      servidor y rate limiting real (ver comentario en `server/index.js`).
+      servidor, como un solo proceso (el rate limiting es en memoria). Si va detrás de un proxy,
+      `CONFIAR_EN_PROXY=1`; si no, los límites por IP no distinguen usuarios (o se esquivan).
+- [ ] Ponerle un tope de gasto mensual a la API key en la consola del proveedor (Google AI Studio
+      o Anthropic): es la última red si algo falla.
 - [ ] **Correo de contacto** para las páginas legales: completar `"contacto"` en
       `src/data/legal.json`. Queda público, así que usar uno del sitio (ideal
       `contacto@<dominio>` con reenvío, o una casilla gratuita aparte), no uno personal.
@@ -101,7 +109,7 @@ Cosas que solo se pueden hacer (o verificar) con el sitio en un dominio real.
 - 7 imágenes sin crédito en `creditos.json` (5 lugares de Córdoba, `corrientes/esteros-del-ibera`,
   `santiago-del-estero/hero`); se subieron a mano sin fuente. `cordoba/valle-calamuchita` tiene marca
   de agua de Dreamstime (stock pago) y `valle-punilla` parece del mismo origen: hay que reemplazarlas.
-- Rate limiting real y despliegue del asistente detrás del mismo dominio (ver comentario en `server/index.js`).
+- Despliegue del asistente detrás del mismo dominio (ver checklist de publicación).
 - Igualar el contexto de provincia en el backend de Node si se vuelve a usar Claude.
 - No hay tests ni CI.
 

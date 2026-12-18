@@ -4,11 +4,12 @@
 //   npm run server          -> levanta http://localhost:8787
 //   npm run dev             -> Vite redirige /api/* a este servidor (vite.config.js)
 //
-// En producción, servilo detrás del mismo dominio que el sitio (o como función
-// serverless) y agregá rate limiting real.
+// En producción, servilo detrás del mismo dominio que el sitio. Los límites de uso
+// están en limite.js (configurables por .env).
 
 import http from "node:http";
 import Anthropic from "@anthropic-ai/sdk";
+import { ipDelCliente, verificarLimite } from "./limite.js";
 
 const PORT = Number(process.env.PORT) || 8787;
 const MAX_MENSAJES = 20;
@@ -31,13 +32,16 @@ Reglas:
 function leerJSON(req) {
   return new Promise((resolve, reject) => {
     let cuerpo = "";
-    req.on("data", (chunk) => {
+    const alRecibir = (chunk) => {
       cuerpo += chunk;
       if (cuerpo.length > 100_000) {
-        reject(new Error("Cuerpo demasiado grande"));
-        req.destroy();
+        // Se descarta el resto sin cortar la conexión, para poder responder el 413
+        req.off("data", alRecibir);
+        req.resume();
+        reject(Object.assign(new Error("Cuerpo demasiado grande."), { status: 413 }));
       }
-    });
+    };
+    req.on("data", alRecibir);
     req.on("end", () => {
       try {
         resolve(JSON.parse(cuerpo || "{}"));
@@ -67,8 +71,8 @@ function validarMensajes(messages) {
   return limpios;
 }
 
-function responderJSON(res, status, data) {
-  res.writeHead(status, { "Content-Type": "application/json; charset=utf-8" });
+function responderJSON(res, status, data, headers = {}) {
+  res.writeHead(status, { "Content-Type": "application/json; charset=utf-8", ...headers });
   res.end(JSON.stringify(data));
 }
 
@@ -77,11 +81,16 @@ async function manejarChat(req, res) {
   try {
     body = await leerJSON(req);
   } catch (e) {
-    return responderJSON(res, 400, { error: e.message });
+    return responderJSON(res, e.status || 400, { error: e.message });
   }
 
   const messages = validarMensajes(body.messages);
   if (!messages) return responderJSON(res, 400, { error: "Conversación inválida." });
+
+  const limite = verificarLimite(ipDelCliente(req));
+  if (limite) {
+    return responderJSON(res, 429, { error: limite.mensaje }, { "Retry-After": String(limite.reintentarEn) });
+  }
 
   const provincia =
     typeof body.provincia === "string" ? body.provincia.slice(0, 60).trim() : "";

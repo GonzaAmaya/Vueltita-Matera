@@ -71,7 +71,11 @@ POST /api/chat
 - Respuesta OK: **texto plano en streaming** (`text/plain`), no SSE ni JSON.
 - Error antes de empezar: JSON `{ "error": string }` con status 4xx/5xx (el mensaje se muestra al usuario).
 - Error a mitad del stream: se agrega `\n\n<mensaje>` al texto.
-- Límites: últimos 20 mensajes, 2000 caracteres por mensaje, debe empezar y terminar con `user`.
+- Límites: últimos 20 mensajes, 2000 caracteres por mensaje, debe empezar y terminar con `user`,
+  cuerpo de hasta 100 KB (413 si se pasa).
+- Rate limiting (`server/limite.js` y `server-py/limite.py`, misma lógica): por IP por minuto y por día,
+  más un tope global diario. Si se pasa, 429 + `Retry-After` con el `{ "error" }` de siempre.
+  Es en memoria: vale para un solo proceso; en serverless o con varias instancias no alcanza.
 
 Si cambiás el contrato, cambialo en **los dos** servidores y en `src/components/Asistente.jsx`.
 
@@ -145,7 +149,8 @@ genera en el build a partir de los JSON (nada que tocar al agregar una provincia
   `src/data/legal.json` y su fecha `actualizado`. El aviso debajo del chat no se saca.
 - `.env` está en `.gitignore`: **nunca** lo leas en voz alta, lo commitees ni lo copies a otro archivo.
 - Las API keys viven solo en los servidores; el frontend llama a `/api/*` vía proxy de Vite.
-- Mantener las validaciones de entrada de ambos servidores (tamaño de body, roles, longitudes).
+- Mantener las validaciones de entrada de ambos servidores (tamaño de body, roles, longitudes)
+  y el rate limiting. Los límites se configuran por `.env` (ver `.env.example`).
 
 ## Antes de terminar un cambio
 
