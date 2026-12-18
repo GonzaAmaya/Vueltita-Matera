@@ -2,7 +2,7 @@
 
 Memoria del proyecto: decisiones tomadas, estado actual y pendientes.
 Actualizala cuando se tome una decisión que no se deduce del código.
-Última actualización: 2026-12-14.
+Última actualización: 2026-12-18.
 
 ## Estado actual
 
@@ -11,8 +11,7 @@ Actualizala cuando se tome una decisión que no se deduce del código.
 - Las landings de provincia tienen identidad visual propia vía `estilo`
   (silueta del hero, cielo, acento, paleta de estratos).
 - Las 24 provincias tienen imágenes en `public/provincias/<slug>/` (hero + lugares), con sus
-  créditos en `src/data/creditos.json`. Santiago del Estero todavía usa degradé en 2 lugares
-  (punto 1 de `.claude/commands/work.md`).
+  créditos en `src/data/creditos.json` (faltan 7, ver Pendientes).
 - **El sitio todavía no está publicado.** Ver "Checklist de publicación" más abajo.
 - El backend activo en el `.env` local es el de **Python + Gemini** (`npm run server:py`);
   el de Node + Claude existe pero no tiene `ANTHROPIC_API_KEY` configurada.
@@ -99,9 +98,9 @@ Cosas que solo se pueden hacer (o verificar) con el sitio en un dominio real.
 ## Pendientes / ideas conocidas
 
 - Correo de contacto para `/privacidad` y `/terminos` (ver checklist de publicación).
-- Crear `.env.example` (el README lo menciona pero no está en el repo).
-  Variables: `ANTHROPIC_API_KEY` o `GEMINI_API_KEY`, opcional `GEMINI_MODEL`, `PORT`, `SITIO_URL`.
-- Punto 1 de `.claude/commands/work.md` (fotos de Santiago del Estero; los archivos ya existen, verificar).
+- 7 imágenes sin crédito en `creditos.json` (5 lugares de Córdoba, `corrientes/esteros-del-ibera`,
+  `santiago-del-estero/hero`); se subieron a mano sin fuente. `cordoba/valle-calamuchita` tiene marca
+  de agua de Dreamstime (stock pago) y `valle-punilla` parece del mismo origen: hay que reemplazarlas.
 - Rate limiting real y despliegue del asistente detrás del mismo dominio (ver comentario en `server/index.js`).
 - Igualar el contexto de provincia en el backend de Node si se vuelve a usar Claude.
 - No hay tests ni CI.
