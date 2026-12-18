@@ -39,7 +39,8 @@ npm run build        # build a dist/ (definí SITIO_URL para el SEO, ver abajo)
 
 ```
 index.html                 fuentes (Bricolage Grotesque + Newsreader), meta, lang es-AR
-src/main.jsx               rutas: "/" Home, "/provincia/:slug" Provincia, "/malvinas", "/antartida", "/creditos",
+src/main.jsx               monta <App />
+src/App.jsx                rutas (cada página con React.lazy, se baja al visitarla): "/" Home, "/provincia/:slug" Provincia, "/malvinas", "/antartida", "/creditos",
                            "/privacidad" y "/terminos" (Legal), "*" NoEncontrada (404)
 src/data/legal.json        textos de privacidad y términos ({contacto} y {proveedorIA} se reemplazan)
 src/pages/                 Home.jsx, Provincia.jsx, Creditos.jsx, NoEncontrada.jsx (+ CSS)
@@ -56,6 +57,7 @@ src/hooks/                 useReveal (aparición al scroll), useCarruselInfinito
 src/utils/irASeccion.js    scroll centrado a una sección, compensando el navbar
 src/index.css              tokens globales (--vm-*), reset, utilidades (.vm-wrap, .vm-titulo, data-reveal)
 public/                    logos; imágenes de provincias en public/provincias/<slug>/
+recursos/                  originales que no se publican (p. ej. mateito.jpg, de donde salen los recortes)
 public/og/<slug>.jpg       vistas previas al compartir (1200×630); inicio.jpg es la del home
 vite-plugins/seo.js        SEO: meta/OG/JSON-LD por página, robots.txt, sitemap.xml, llms.txt
 server/, server-py/        backends del asistente
@@ -93,6 +95,9 @@ Si cambiás el contrato, cambialo en **los dos** servidores y en `src/components
   (`useReveal(slug)` en Provincia, para que vuelva a buscar elementos al cambiar de provincia).
   Animaciones más elaboradas (hero, líneas que se dibujan, zoom de fotos) van en CSS dentro de
   `@media (prefers-reduced-motion: no-preference)`; sin movimiento, la página se ve completa.
+- Páginas nuevas: agregarlas en `src/App.jsx` con `lazy(() => import(...))`, como las demás.
+- Imágenes: hero ≤ 1920 px y < 350 KB, lugares ≤ 1200 px y < 200 KB (WebP calidad ~72; comando en la skill
+  `imagenes-provincia`). Nada pesado en `public/` que no se use: todo lo que está ahí se publica.
 - Componentes como `function Nombre() {}` + `export default`. Sin librerías de UI nuevas sin consultar.
 - Comentarios cortos que explican el *por qué*, en español.
 

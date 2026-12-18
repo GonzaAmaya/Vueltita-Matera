@@ -1,6 +1,6 @@
 import "./Mateito.css";
 
-// Fotos recortadas desde public/mateito/mateito.jpg
+// Fotos recortadas desde recursos/mateito.jpg (el original, fuera de public/ para no publicarlo)
 const FOTOS = {
   retrato: "/mateito/mateito.webp", // cara y mate, para la cabecera
   cara: "/mateito/mateito-cara.webp", // recorte cerrado, para los avatares chicos

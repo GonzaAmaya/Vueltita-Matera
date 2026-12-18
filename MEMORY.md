@@ -37,6 +37,8 @@ Actualizala cuando se tome una decisión que no se deduce del código.
 - Tipografías: Bricolage Grotesque (títulos, `--vm-display`) y Newsreader (texto, `--vm-texto`).
 - **SEO generado en el build** (`vite-plugins/seo.js`), no con SSR ni librerías: un `.html` por
   provincia con sus etiquetas, más robots/sitemap/llms.txt. Mantiene el sitio como estático puro.
+- **Páginas con `React.lazy`** (`src/App.jsx`): el JS inicial bajó de 522 KB a 232 KB y quien entra por
+  una provincia no baja el home ni el mapa. Sin fallback visible en `Suspense` (chunks chicos).
 - **Rate limiting en memoria, sin dependencias** (`limite.js` / `limite.py`): 8 consultas/min y
   60/día por IP, tope global de 1500/día (día de Argentina), configurables por `.env`. Se cuenta
   después de validar, así los pedidos inválidos no gastan cupo. Implica desplegar el asistente
