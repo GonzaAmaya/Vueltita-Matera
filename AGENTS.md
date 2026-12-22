@@ -16,8 +16,9 @@ Cada provincia tiene su landing en `/provincia/:slug`, generada 100 % desde un J
 - **Asistente** (dos backends intercambiables, mismo contrato, puerto 8787):
   - `server/index.js` — Node `http` puro + `@anthropic-ai/sdk` (Claude). Usa `ANTHROPIC_API_KEY`.
   - `server-py/main.py` — FastAPI + `google-genai` (Gemini, API de Interactions). Usa `GEMINI_API_KEY`.
-    Es el que está configurado hoy en `.env`. Además inyecta el JSON de la provincia (o de la página
-    especial) como contexto.
+    Es el que está configurado hoy en `.env` y el que corre en producción: `api/chat.py` lo importa
+    como función de Vercel (dependencias en `requirements.txt` de la raíz, que apunta a las de
+    `server-py`). Además inyecta el JSON de la provincia (o de la página especial) como contexto.
   - `<Asistente provincia sugerencias? saludo?>`: las dos últimas props reemplazan las preguntas de
     ejemplo y la presentación (las usan Malvinas y Antártida).
 - **Lint**: oxlint (`.oxlintrc.json`). No hay tests ni formateador configurado.
@@ -60,7 +61,9 @@ public/                    logos; imágenes de provincias en public/provincias/<
 recursos/                  originales que no se publican (p. ej. mateito.jpg, de donde salen los recortes)
 public/og/<slug>.jpg       vistas previas al compartir (1200×630); inicio.jpg es la del home
 vite-plugins/seo.js        SEO: meta/OG/JSON-LD por página, robots.txt, sitemap.xml, llms.txt
-vercel.json                hosting en Vercel: cleanUrls, el resto de las rutas a index.html (menos /api/), caché de /assets
+vercel.json                hosting en Vercel: cleanUrls, el resto de las rutas a index.html (menos /api/), caché de /assets,
+                           y la función api/chat.py (incluye server-py/ y los JSON de src/data)
+api/chat.py                /api/chat en Vercel: importa el app de server-py/main.py
 server/, server-py/        backends del asistente
 ```
 
@@ -76,9 +79,11 @@ POST /api/chat
 - Error a mitad del stream: se agrega `\n\n<mensaje>` al texto.
 - Límites: últimos 20 mensajes, 2000 caracteres por mensaje, debe empezar y terminar con `user`,
   cuerpo de hasta 100 KB (413 si se pasa).
-- Rate limiting (`server/limite.js` y `server-py/limite.py`, misma lógica): por IP por minuto y por día,
+- Rate limiting (`server/limite.js` y `server-py/limite.py`): por IP por minuto y por día,
   más un tope global diario. Si se pasa, 429 + `Retry-After` con el `{ "error" }` de siempre.
-  Es en memoria: vale para un solo proceso; en serverless o con varias instancias no alcanza.
+  En memoria por defecto (un solo proceso). `server-py` usa Upstash Redis si están
+  `KV_REST_API_URL`/`KV_REST_API_TOKEN` (así corre en Vercel, ventanas fijas por minuto y por día
+  de Argentina, con la IP hasheada); si Redis falla, vuelve a memoria.
 
 Si cambiás el contrato, cambialo en **los dos** servidores y en `src/components/Asistente.jsx`.
 

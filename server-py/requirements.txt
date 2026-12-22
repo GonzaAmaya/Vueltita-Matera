@@ -1,3 +1,5 @@
 google-genai==3.3.0
 fastapi==0.163.0
 uvicorn[standard]==0.54.0
+# Rate limiting compartido vía la API REST de Upstash
+httpx==0.29.0

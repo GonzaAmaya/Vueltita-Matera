@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-14",
+  "actualizado": "2026-12-21",
   "responsable": "Vueltita Matera",
   "contacto": "",
   "proveedorIA": "Google (Gemini API)",
@@ -51,6 +51,7 @@
         "titulo": "Datos técnicos",
         "parrafos": [
           "Como cualquier sitio web, el servicio que lo aloja recibe datos técnicos de cada visita, como la dirección IP, el navegador y la página pedida. Se usan para que el sitio funcione y para protegerlo de abusos, y pueden quedar en registros del alojamiento durante un tiempo limitado.",
+          "Para limitar la cantidad de consultas al asistente y evitar abusos, contamos cuántas consultas llegan desde cada conexión. Para eso guardamos un código derivado de tu dirección IP (no la dirección en sí) junto con un contador, que se borra solo en menos de dos días. No lo usamos para nada más.",
           "Si el asistente falla, podemos guardar registros técnicos del error para poder resolverlo."
         ]
       },

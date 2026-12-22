@@ -42,8 +42,11 @@ Actualizala cuando se tome una decisión que no se deduce del código.
 - **Rate limiting en memoria, sin dependencias** (`limite.js` / `limite.py`): 8 consultas/min y
   60/día por IP, tope global de 1500/día (día de Argentina), configurables por `.env`. Se cuenta
   después de validar, así los pedidos inválidos no gastan cupo. Implica desplegar el asistente
-  como **un solo proceso siempre prendido** (uvicorn sin `--workers`); si se pasa a serverless o
-  varias instancias, hay que moverlo a Redis/KV o al rate limiting del hosting.
+  como **un solo proceso siempre prendido** (uvicorn sin `--workers`). En producción (Vercel,
+  serverless) `server-py/limite.py` usa **Upstash Redis** por su API REST (con `httpx`, sin cliente
+  de Redis); la IP se guarda hasheada y las claves vencen en un día.
+- **Asistente en Vercel como función Python** (`api/chat.py`), no en Render/Railway: con un proxy
+  externo el límite por IP vería la IP de Vercel, y el plan gratis de Render se duerme.
 - **Imágenes para compartir en JPG** (`public/og/`), no WebP: WhatsApp no siempre muestra WebP.
   Se generan con `npx sharp-cli` y se commitean (instalar `sharp` como dependencia quedó descartado).
 - **URLs inexistentes → página 404** (`NoEncontrada`), no el home.
@@ -66,15 +69,14 @@ Cosas que solo se pueden hacer (o verificar) con el sitio en un dominio real.
 
 **Antes de publicar**
 
-- [ ] Elegir hosting y dominio.
-- [ ] Definir `SITIO_URL=https://<dominio>` en el entorno del build. Sin eso no hay `sitemap.xml`
+- [x] Hosting: Vercel. Dominio: `vueltitamatera.com.ar` (`www` redirige con 308).
+- [x] Definir `SITIO_URL=https://<dominio>` en el entorno del build (cargada en Vercel). Sin eso no hay `sitemap.xml`
       ni canonical, y la imagen no aparece al compartir (el build lo avisa).
-- [ ] Configurar el hosting: `/provincia/<slug>` → `provincia/<slug>.html`; `/creditos`,
+- [x] Configurar el hosting (`vercel.json`): `/provincia/<slug>` → `provincia/<slug>.html`; `/creditos`,
       `/malvinas`, `/antartida`, `/privacidad` y `/terminos` → su `.html`; todo lo demás → `index.html` (SPA). Netlify, Cloudflare Pages y GitHub Pages
-      lo hacen solos; en Vercel, `cleanUrls: true` + rewrite a `index.html`.
-- [ ] Desplegar el asistente bajo el mismo dominio (`/api/chat`), con la API key solo en el
-      servidor, como un solo proceso (el rate limiting es en memoria). Si va detrás de un proxy,
-      `CONFIAR_EN_PROXY=1`; si no, los límites por IP no distinguen usuarios (o se esquivan).
+      lo hacen solos; en Vercel, `cleanUrls: true` + rewrite a `/` (no a `/index.html`: con cleanUrls redirige).
+- [ ] Desplegar el asistente en Vercel (`api/chat.py`): cargar `GEMINI_API_KEY` y conectar
+      Upstash Redis (Storage) para el rate limiting compartido.
 - [ ] Ponerle un tope de gasto mensual a la API key en la consola del proveedor (Google AI Studio
       o Anthropic): es la última red si algo falla.
 - [ ] **Correo de contacto** para las páginas legales: completar `"contacto"` en

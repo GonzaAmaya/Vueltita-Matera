@@ -6,6 +6,8 @@ Mismo contrato que server/index.js, así el frontend no cambia:
 
 Correr (desde la raíz del proyecto):
   server-py/.venv/Scripts/python -m uvicorn main:app --app-dir server-py --port 8787 --env-file .env --reload
+
+En producción corre como función de Vercel: api/chat.py importa este `app`.
 """
 
 import json
@@ -135,7 +137,7 @@ async def chat(request: Request):
     if pasos is None:
         return JSONResponse({"error": "Conversación inválida."}, status_code=400)
 
-    limite = verificar_limite(ip_del_cliente(request))
+    limite = await verificar_limite(ip_del_cliente(request))
     if limite:
         return JSONResponse(
             {"error": limite["mensaje"]},

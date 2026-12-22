@@ -1,0 +1,2 @@
+# Dependencias de la función de Vercel (api/chat.py). Las mismas que server-py.
+-r server-py/requirements.txt
