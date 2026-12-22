@@ -17,8 +17,8 @@ Cada provincia tiene su landing en `/provincia/:slug`, generada 100 % desde un J
   - `server/index.js` — Node `http` puro + `@anthropic-ai/sdk` (Claude). Usa `ANTHROPIC_API_KEY`.
   - `server-py/main.py` — FastAPI + `google-genai` (Gemini, API de Interactions). Usa `GEMINI_API_KEY`.
     Es el que está configurado hoy en `.env` y el que corre en producción: `api/chat.py` lo importa
-    como función de Vercel (dependencias en `requirements.txt` de la raíz, que apunta a las de
-    `server-py`). Además inyecta el JSON de la provincia (o de la página especial) como contexto.
+    como función de Vercel (dependencias en `requirements.txt` de la raíz; `server-py/requirements.txt`
+    las incluye y suma uvicorn). Además inyecta el JSON de la provincia (o de la página especial) como contexto.
   - `<Asistente provincia sugerencias? saludo?>`: las dos últimas props reemplazan las preguntas de
     ejemplo y la presentación (las usan Malvinas y Antártida).
 - **Lint**: oxlint (`.oxlintrc.json`). No hay tests ni formateador configurado.

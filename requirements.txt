@@ -1,2 +1,6 @@
-# Dependencias de la función de Vercel (api/chat.py). Las mismas que server-py.
--r server-py/requirements.txt
+# Dependencias del asistente Python: las usa la función de Vercel (api/chat.py) y,
+# vía server-py/requirements.txt, el servidor local.
+google-genai==3.3.0
+fastapi==0.163.0
+# Rate limiting compartido vía la API REST de Upstash
+httpx==0.29.0
