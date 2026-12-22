@@ -58,7 +58,13 @@ Reglas:
 - No inventes precios, horarios ni nombres de alojamientos. Si algo cambia seguido (precios, rutas, vuelos), decí que conviene confirmarlo antes de viajar.
 - Cuando haya una "Guía de Vueltita Matera" en estas instrucciones, priorizá esa información."""
 
-client = genai.Client()  # lee GEMINI_API_KEY del entorno
+try:
+    client = genai.Client()  # lee GEMINI_API_KEY del entorno
+except ValueError:
+    # Sin key, que /api/chat conteste el error de siempre en vez de que la función no arranque
+    log.error("Falta GEMINI_API_KEY en el entorno")
+    client = None
+SIN_KEY = "Falta configurar (o es inválida) la API key de Gemini en el servidor."
 app = FastAPI(title="Vueltita Matera – asistente")
 
 
@@ -145,6 +151,9 @@ async def chat(request: Request):
             headers={"Retry-After": str(limite["reintentar_en"])},
         )
 
+    if client is None:
+        return JSONResponse({"error": SIN_KEY}, status_code=502)
+
     provincia = body.get("provincia")
     provincia = provincia[:60].strip() if isinstance(provincia, str) else ""
 
@@ -159,7 +168,7 @@ async def chat(request: Request):
         )
     except (AuthenticationError, PermissionDeniedError) as e:
         log.error("API key de Gemini inválida o sin permisos: %s", e)
-        return JSONResponse({"error": "Falta configurar (o es inválida) la API key de Gemini en el servidor."}, status_code=502)
+        return JSONResponse({"error": SIN_KEY}, status_code=502)
     except RateLimitError:
         return JSONResponse({"error": "Hay mucha demanda ahora. Esperá unos segundos y probá de nuevo."}, status_code=502)
     except APIError as e:
