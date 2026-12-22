@@ -77,7 +77,7 @@ Cosas que solo se pueden hacer (o verificar) con el sitio en un dominio real.
       lo hacen solos; en Vercel, `cleanUrls: true` y el `404.html` que genera el build (sin rewrite).
 - [x] Asistente en Vercel (`api/chat.py`) con `GEMINI_API_KEY` y Upstash Redis conectados
       (Production y Preview). Probado en producción el 2026-12-22.
-- [ ] Ponerle un tope de gasto mensual a la API key en la consola del proveedor (Google AI Studio
+- [x] Ponerle un tope de gasto mensual a la API key en la consola del proveedor (Google AI Studio
       o Anthropic): es la última red si algo falla.
 - [x] **Correo de contacto** en `src/data/legal.json`: por decisión del dueño, su Gmail
       personal (2026-12-22). Si más adelante hay `contacto@<dominio>`, cambiarlo ahí.
@@ -90,10 +90,10 @@ Cosas que solo se pueden hacer (o verificar) con el sitio en un dominio real.
 
 - [ ] Probar las vistas previas: mandar el link del home y de una provincia por WhatsApp, y pasarlos
       por el Sharing Debugger de Facebook (también fuerza a refrescar la caché de la vista previa).
-- [ ] Google Search Console: verificar el dominio y enviar `https://<dominio>/sitemap.xml`.
+- [x] Google Search Console: dominio verificado y sitemap enviado (2026-12-22).
 - [ ] Probar una provincia en la Prueba de resultados enriquecidos de Google (JSON-LD
       `TouristDestination` + `BreadcrumbList`).
-- [ ] Abrir `/robots.txt`, `/sitemap.xml` y `/llms.txt` en el dominio y confirmar que no
+- [x] Abrir `/robots.txt`, `/sitemap.xml` y `/llms.txt` en el dominio y confirmar que no
       devuelven el HTML del home.
 - [ ] Correr Lighthouse sobre la URL real, con Performance incluido (en local da SEO 100,
       Accesibilidad 100, Buenas prácticas 100; Performance no se midió).
