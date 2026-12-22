@@ -61,7 +61,7 @@ public/                    logos; imágenes de provincias en public/provincias/<
 recursos/                  originales que no se publican (p. ej. mateito.jpg, de donde salen los recortes)
 public/og/<slug>.jpg       vistas previas al compartir (1200×630); inicio.jpg es la del home
 vite-plugins/seo.js        SEO: meta/OG/JSON-LD por página, robots.txt, sitemap.xml, llms.txt
-vercel.json                hosting en Vercel: cleanUrls, el resto de las rutas a index.html (menos /api/), caché de /assets,
+vercel.json                hosting en Vercel: cleanUrls (las rutas inexistentes caen en 404.html), caché de /assets,
                            y la función api/chat.py (incluye server-py/ y los JSON de src/data)
 api/chat.py                /api/chat en Vercel: importa el app de server-py/main.py
 server/, server-py/        backends del asistente
@@ -150,7 +150,9 @@ genera en el build a partir de los JSON (nada que tocar al agregar una provincia
 - La 404 (`NoEncontrada`) agrega `noindex` y saca el canonical del inicio mientras está abierta.
 - El hosting tiene que servir `/provincia/<slug>` desde `provincia/<slug>.html` y `/creditos`,
   `/malvinas`, `/antartida`, `/privacidad` y `/terminos` desde su `.html` (Netlify, Cloudflare Pages y GitHub Pages lo hacen solos; en Vercel,
-  `cleanUrls: true`), y el resto de las rutas desde `index.html`.
+  `cleanUrls: true`). El build genera `404.html` (la misma SPA con `noindex`): el hosting la sirve
+  con status 404 en cualquier otra ruta, y React muestra `NoEncontrada`. Toda ruta válida tiene que
+  tener su `.html` (una provincia sin JSON daría 404 en el servidor).
 - Verificación: `vite preview` + Lighthouse; hoy da SEO 100 en home, provincia y créditos.
 
 ## Seguridad

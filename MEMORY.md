@@ -73,21 +73,18 @@ Cosas que solo se pueden hacer (o verificar) con el sitio en un dominio real.
 - [x] Definir `SITIO_URL=https://<dominio>` en el entorno del build (cargada en Vercel). Sin eso no hay `sitemap.xml`
       ni canonical, y la imagen no aparece al compartir (el build lo avisa).
 - [x] Configurar el hosting (`vercel.json`): `/provincia/<slug>` → `provincia/<slug>.html`; `/creditos`,
-      `/malvinas`, `/antartida`, `/privacidad` y `/terminos` → su `.html`; todo lo demás → `index.html` (SPA). Netlify, Cloudflare Pages y GitHub Pages
-      lo hacen solos; en Vercel, `cleanUrls: true` + rewrite a `/` (no a `/index.html`: con cleanUrls redirige).
+      `/malvinas`, `/antartida`, `/privacidad` y `/terminos` → su `.html`; todo lo demás → `404.html` con status 404. Netlify, Cloudflare Pages y GitHub Pages
+      lo hacen solos; en Vercel, `cleanUrls: true` y el `404.html` que genera el build (sin rewrite).
 - [x] Asistente en Vercel (`api/chat.py`) con `GEMINI_API_KEY` y Upstash Redis conectados
       (Production y Preview). Probado en producción el 2026-12-22.
 - [ ] Ponerle un tope de gasto mensual a la API key en la consola del proveedor (Google AI Studio
       o Anthropic): es la última red si algo falla.
-- [ ] **Correo de contacto** para las páginas legales: completar `"contacto"` en
-      `src/data/legal.json`. Queda público, así que usar uno del sitio (ideal
-      `contacto@<dominio>` con reenvío, o una casilla gratuita aparte), no uno personal.
-      Mientras falte, las páginas muestran un recuadro amarillo y el build avisa.
+- [x] **Correo de contacto** en `src/data/legal.json`: por decisión del dueño, su Gmail
+      personal (2026-12-22). Si más adelante hay `contacto@<dominio>`, cambiarlo ahí.
 - [ ] Páginas legales (`/privacidad`, `/terminos`): revisar `proveedorIA` si se usa el backend
       de Claude, y que las lea alguien con criterio legal. Si se suma analítica, cookies o se
       guardan conversaciones, actualizar la política y la fecha `actualizado`.
-- [ ] Opcional: que el hosting devuelva un 404 real para rutas inexistentes. Hoy la 404 es solo
-      visual (status 200 + `noindex`).
+- [x] 404 real: el build genera `404.html` y Vercel la sirve con status 404.
 
 **Después de publicar**
 

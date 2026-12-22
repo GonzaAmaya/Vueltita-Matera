@@ -273,7 +273,7 @@ export function seo() {
         );
       }
     },
-    // index.html responde "/" y, como SPA, las rutas inexistentes (esas llevan noindex)
+    // index.html responde "/"; las rutas inexistentes las responde 404.html (ver writeBundle)
     transformIndexHtml(html) {
       return conMeta(html, paginaInicio(abs), abs);
     },
@@ -301,6 +301,16 @@ export function seo() {
       for (const p of legales) {
         escribir(`${p.slug}.html`, conMeta(base, paginaLegal(p), abs));
       }
+
+      // 404.html: el hosting la sirve con status 404 en cualquier ruta sin archivo. Es la misma
+      // SPA (React muestra NoEncontrada), sin canonical ni Open Graph y con noindex.
+      escribir(
+        "404.html",
+        base
+          .replace(/\s*<!-- seo -->[\s\S]*?<!-- \/seo -->/, "")
+          .replace(/<title>[\s\S]*?<\/title>/, `<title>Página no encontrada · ${SITIO}</title>`)
+          .replace(/\s*<\/head>/, `\n    <meta name="robots" content="noindex" />\n  </head>`),
+      );
 
       escribir("robots.txt", robotsTxt(abs));
       escribir("llms.txt", llmsTxt(provincias, especiales, abs));
