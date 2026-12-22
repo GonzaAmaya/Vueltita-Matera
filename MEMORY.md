@@ -75,8 +75,8 @@ Cosas que solo se pueden hacer (o verificar) con el sitio en un dominio real.
 - [x] Configurar el hosting (`vercel.json`): `/provincia/<slug>` → `provincia/<slug>.html`; `/creditos`,
       `/malvinas`, `/antartida`, `/privacidad` y `/terminos` → su `.html`; todo lo demás → `index.html` (SPA). Netlify, Cloudflare Pages y GitHub Pages
       lo hacen solos; en Vercel, `cleanUrls: true` + rewrite a `/` (no a `/index.html`: con cleanUrls redirige).
-- [ ] Desplegar el asistente en Vercel (`api/chat.py`): cargar `GEMINI_API_KEY` y conectar
-      Upstash Redis (Storage) para el rate limiting compartido.
+- [x] Asistente en Vercel (`api/chat.py`) con `GEMINI_API_KEY` y Upstash Redis conectados
+      (Production y Preview). Probado en producción el 2026-12-22.
 - [ ] Ponerle un tope de gasto mensual a la API key en la consola del proveedor (Google AI Studio
       o Anthropic): es la última red si algo falla.
 - [ ] **Correo de contacto** para las páginas legales: completar `"contacto"` en
