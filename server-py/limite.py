@@ -94,22 +94,24 @@ async def _verificar_redis(ip: str, ahora: float) -> dict | None:
 
     hasta_manana = int((fecha.replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(days=1)).timestamp() - ahora) + 1
 
-    # Primero se mira sin contar, para que los pedidos rechazados no gasten el cupo global
-    en_global, en_dia, en_minuto = (int(v or 0) for v in await _pipeline(
-        [["GET", clave_global], ["GET", clave_dia], ["GET", clave_minuto]]
-    ))
-    if en_global >= LIMITE_GLOBAL_DIA:
+    # Se cuenta primero y se mira el resultado: INCR es atómico, así una ráfaga de pedidos
+    # simultáneos no pasa toda junta (leer y después sumar sí la dejaría pasar). Los intentos
+    # rechazados cuentan para esa IP, no para el tope global.
+    en_minuto, _, en_dia, _, en_global = await _pipeline([
+        ["INCR", clave_minuto], ["EXPIRE", clave_minuto, MINUTO * 2],
+        ["INCR", clave_dia], ["EXPIRE", clave_dia, DIA + 3600],
+        ["GET", clave_global],
+    ])
+    if int(en_global or 0) >= LIMITE_GLOBAL_DIA:
         return {"mensaje": MENSAJE_GLOBAL, "reintentar_en": 3600}
-    if en_dia >= LIMITE_POR_DIA:
+    if en_dia > LIMITE_POR_DIA:
         return {"mensaje": MENSAJE_DIA, "reintentar_en": hasta_manana}
-    if en_minuto >= LIMITE_POR_MINUTO:
+    if en_minuto > LIMITE_POR_MINUTO:
         return {"mensaje": MENSAJE_MINUTO, "reintentar_en": MINUTO - int(ahora % MINUTO)}
 
-    await _pipeline([
-        ["INCR", clave_global], ["EXPIRE", clave_global, DIA + 3600],
-        ["INCR", clave_dia], ["EXPIRE", clave_dia, DIA + 3600],
-        ["INCR", clave_minuto], ["EXPIRE", clave_minuto, MINUTO * 2],
-    ])
+    en_global, _ = await _pipeline([["INCR", clave_global], ["EXPIRE", clave_global, DIA + 3600]])
+    if en_global > LIMITE_GLOBAL_DIA:
+        return {"mensaje": MENSAJE_GLOBAL, "reintentar_en": 3600}
     return None
 
 
