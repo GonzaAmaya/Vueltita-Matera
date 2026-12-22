@@ -60,6 +60,7 @@ public/                    logos; imágenes de provincias en public/provincias/<
 recursos/                  originales que no se publican (p. ej. mateito.jpg, de donde salen los recortes)
 public/og/<slug>.jpg       vistas previas al compartir (1200×630); inicio.jpg es la del home
 vite-plugins/seo.js        SEO: meta/OG/JSON-LD por página, robots.txt, sitemap.xml, llms.txt
+vercel.json                hosting en Vercel: cleanUrls, el resto de las rutas a index.html (menos /api/), caché de /assets
 server/, server-py/        backends del asistente
 ```
 
