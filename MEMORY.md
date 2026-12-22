@@ -2,7 +2,7 @@
 
 Memoria del proyecto: decisiones tomadas, estado actual y pendientes.
 Actualizala cuando se tome una decisión que no se deduce del código.
-Última actualización: 2026-12-18.
+Última actualización: 2026-12-22.
 
 ## Estado actual
 
@@ -12,7 +12,8 @@ Actualizala cuando se tome una decisión que no se deduce del código.
   (silueta del hero, cielo, acento, paleta de estratos).
 - Las 24 provincias tienen imágenes en `public/provincias/<slug>/` (hero + lugares), con sus
   créditos en `src/data/creditos.json` (faltan 7, ver Pendientes).
-- **El sitio todavía no está publicado.** Ver "Checklist de publicación" más abajo.
+- **El sitio está publicado** en Vercel (`vueltitamatera.com.ar`), con el asistente funcionando.
+  Lo que falta verificar está en "Checklist de publicación", más abajo.
 - El backend activo en el `.env` local es el de **Python + Gemini** (`npm run server:py`);
   el de Node + Claude existe pero no tiene `ANTHROPIC_API_KEY` configurada.
 
@@ -69,7 +70,10 @@ Cosas que solo se pueden hacer (o verificar) con el sitio en un dominio real.
 
 **Antes de publicar**
 
-- [x] Hosting: Vercel. Dominio: `vueltitamatera.com.ar` (`www` redirige con 308).
+- [x] Hosting: Vercel. Dominio: `vueltitamatera.com.ar`.
+- [ ] **Redirección al revés** (visto el 2026-12-22): el dominio sin `www` redirige con 308 a `www`, pero
+      `SITIO_URL`, el canonical y el sitemap van sin `www`. En Vercel → Domains, dejar como principal
+      el dominio sin `www` y que `www` redirija a él.
 - [x] Definir `SITIO_URL=https://<dominio>` en el entorno del build (cargada en Vercel). Sin eso no hay `sitemap.xml`
       ni canonical, y la imagen no aparece al compartir (el build lo avisa).
 - [x] Configurar el hosting (`vercel.json`): `/provincia/<slug>` → `provincia/<slug>.html`; `/creditos`,
@@ -106,11 +110,9 @@ Cosas que solo se pueden hacer (o verificar) con el sitio en un dominio real.
 
 ## Pendientes / ideas conocidas
 
-- Correo de contacto para `/privacidad` y `/terminos` (ver checklist de publicación).
 - 7 imágenes sin crédito en `creditos.json` (5 lugares de Córdoba, `corrientes/esteros-del-ibera`,
   `santiago-del-estero/hero`); se subieron a mano sin fuente. `cordoba/valle-calamuchita` tiene marca
   de agua de Dreamstime (stock pago) y `valle-punilla` parece del mismo origen: hay que reemplazarlas.
-- Despliegue del asistente detrás del mismo dominio (ver checklist de publicación).
 - Igualar el contexto de provincia en el backend de Node si se vuelve a usar Claude.
 - No hay tests ni CI.
 

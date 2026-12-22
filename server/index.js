@@ -58,7 +58,7 @@ function validarMensajes(messages) {
   if (!Array.isArray(messages) || messages.length === 0) return null;
   const recortados = messages.slice(-MAX_MENSAJES);
   // La conversación tiene que empezar con un mensaje del usuario
-  while (recortados.length && recortados[0].role !== "user") recortados.shift();
+  while (recortados.length && recortados[0]?.role !== "user") recortados.shift();
   const limpios = [];
   for (const m of recortados) {
     if (!m || (m.role !== "user" && m.role !== "assistant")) return null;
@@ -83,6 +83,9 @@ async function manejarChat(req, res) {
   } catch (e) {
     return responderJSON(res, e.status || 400, { error: e.message });
   }
+
+  // "null", un número o un texto también son JSON válido
+  if (!body || typeof body !== "object") return responderJSON(res, 400, { error: "JSON inválido." });
 
   const messages = validarMensajes(body.messages);
   if (!messages) return responderJSON(res, 400, { error: "Conversación inválida." });
@@ -139,7 +142,7 @@ async function manejarChat(req, res) {
     const final = await stream.finalMessage();
     if (final.stop_reason === "refusal") {
       const aviso = "Perdón, con eso no te puedo ayudar. ¿Querés que armemos otra parte del viaje?";
-      if (!headersEnviados) return responderJSON(res, 200, { error: aviso });
+      if (!headersEnviados) return responderJSON(res, 422, { error: aviso });
       res.write(`\n\n${aviso}`);
     }
     res.end();

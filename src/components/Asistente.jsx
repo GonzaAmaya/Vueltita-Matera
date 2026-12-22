@@ -3,6 +3,10 @@ import { Link } from "react-router-dom";
 import Mateito from "./Mateito.jsx";
 import "./Asistente.css";
 
+// Mismos límites que los servidores: mandar más solo agranda el pedido (con más de 100 KB dan 413)
+const MAX_MENSAJES = 20;
+const MAX_CARACTERES = 2000;
+
 const SUGERENCIAS_GENERALES = [
   "Tengo 7 días en abril, ¿adónde voy?",
   "Quiero ver glaciares, ¿cómo lo armo?",
@@ -50,11 +54,15 @@ function Asistente({ provincia, sugerencias: propias, saludo }) {
     const controller = new AbortController();
     abortRef.current = controller;
 
+    const messages = historial
+      .slice(-MAX_MENSAJES)
+      .map((m) => ({ ...m, content: m.content.slice(0, MAX_CARACTERES) }));
+
     try {
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: historial, provincia }),
+        body: JSON.stringify({ messages, provincia }),
         signal: controller.signal,
       });
 
@@ -169,7 +177,7 @@ function Asistente({ provincia, sugerencias: propias, saludo }) {
           id="asis-input"
           rows={1}
           value={texto}
-          maxLength={2000}
+          maxLength={MAX_CARACTERES}
           placeholder="Preguntale a Mateito…"
           onChange={(e) => setTexto(e.target.value)}
           onKeyDown={(e) => {

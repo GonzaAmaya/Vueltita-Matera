@@ -261,6 +261,7 @@
 
 .asis-form textarea {
   flex: 1;
+  width: 0; /* lo estira flex: con su ancho natural desborda la grilla en pantallas de 320px */
   min-height: 48px;
   max-height: 140px;
   padding: 0.75rem 0.9rem;

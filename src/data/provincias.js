@@ -6,6 +6,8 @@
 // public/provincias/<slug>/ con los nombres que indica el propio JSON.
 const archivos = import.meta.glob("./provincias/*.json", { eager: true, import: "default" });
 
-export const provincias = Object.fromEntries(
-  Object.values(archivos).map((provincia) => [provincia.slug, provincia]),
+// Sin prototipo: si no, /provincia/constructor encontraría Object.prototype.constructor
+export const provincias = Object.assign(
+  Object.create(null),
+  Object.fromEntries(Object.values(archivos).map((provincia) => [provincia.slug, provincia])),
 );
